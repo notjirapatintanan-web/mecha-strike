@@ -253,6 +253,61 @@ html,body{font-family:"Kanit","Segoe UI","Noto Sans Thai",Tahoma,sans-serif}
 .wrow em{font-style:normal;font:800 12px "Orbitron",sans-serif;color:#ffd75a}
 #wbBtns{display:flex;gap:8px;width:100%;flex:none}
 #wbBtns .btn{flex:1;min-width:0;margin:0}
+/* ===== encyclopedia + limited shop ===== */
+.grid3.g4{grid-template-columns:repeat(4,1fr);width:330px}
+.grid3.g4 .tile span{font-size:10.5px}
+#ency{justify-content:flex-start;padding:16px 12px 12px}
+#ency h2{margin-top:6px;align-self:flex-start;margin-left:6px;font-size:22px}
+.encyBar{display:flex;gap:6px;width:100%;margin:2px 0 6px}
+.encyBar input,.encyBar select{flex:1;min-width:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:12px;padding:9px 10px;font:500 14px "Kanit",sans-serif;outline:none}
+.encyBar select{flex:0 0 38%}.encyBar select option{background:#141a30}
+.rchips{display:flex;gap:5px;width:100%;margin-bottom:4px;flex-wrap:wrap}
+.rchips button{flex:1;border:1px solid var(--rc,#fff4);background:rgba(255,255,255,.05);color:var(--rc,#fff);border-radius:10px;padding:5px 0;font:900 11px "Orbitron",sans-serif;cursor:pointer}
+.rchips button.on{background:var(--rc,#fff);color:#0a0e1c}
+#encyCount{font-size:11px;color:#8c97b4;align-self:flex-end;margin:0 4px 4px}
+#encyList{width:100%;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 2px 12px}
+.ecard{position:relative;cursor:pointer;border-color:color-mix(in srgb,var(--rc) 45%,transparent)!important}
+.ecard canvas{width:100px;height:100px}
+.ecard .nm{font-size:12.5px;text-align:center;line-height:1.2}
+.ecard .md{font:700 10px "Orbitron",sans-serif;color:#8fd8ff;margin:2px 0}
+.ecard .sr{font-size:10px;color:#9fb3e0;text-align:center;line-height:1.25}
+.rb{position:absolute;top:6px;left:6px;font:900 10px "Orbitron",sans-serif;padding:2px 7px;border-radius:8px;background:var(--rc);color:#0a0e1c;box-shadow:0 0 12px var(--rc)}
+.rb.big{position:static;display:inline-block;font-size:13px;padding:3px 10px}
+.encyMsg{grid-column:1/-1;padding:30px 10px;color:#9fb3e0;text-align:center;font-size:14px}
+#encyDet{position:absolute;inset:0;z-index:30;display:none;background:linear-gradient(180deg,rgba(6,9,22,.97),rgba(10,14,32,.98));overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:14px 12px 24px;text-align:left}
+#encyDet.show{display:block}
+.edHead{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.edHead canvas{width:160px;height:160px;flex:none}
+.edHead h3{font:900 18px "Orbitron","Kanit",sans-serif;letter-spacing:.5px;margin:6px 0 2px;line-height:1.2}
+.edHead .md{font:700 12px "Orbitron","Kanit",sans-serif;color:#8fd8ff}
+.edSec{padding:10px 12px;margin:8px 0}
+.edT{font-weight:700;font-size:14px;margin-bottom:6px}.edT small{font-weight:400;color:#8c97b4;font-size:11px}
+.edTab{width:100%;border-collapse:collapse;font-size:12px}
+.edTab th{text-align:left;color:#8fd8ff;font-weight:600;padding:4px 6px 4px 0;vertical-align:top;width:34%;white-space:nowrap}
+.edTab td{color:#e8eeff;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.edLinks{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.edLinks a{flex:1;text-align:center;color:#fff;text-decoration:none;font-size:12.5px;padding:8px;border-radius:10px;background:rgba(80,140,255,.18);border:1px solid rgba(120,180,255,.4)}
+.edNote{font-size:10.5px;color:#8c97b4;margin-top:8px;line-height:1.5}
+.edSub{font-size:12px;color:#ffd75a;margin:10px 0 4px;font-weight:700}
+.sk2{font-size:12px;background:rgba(255,255,255,.05);border-radius:8px;padding:6px 8px;margin:4px 0;color:#cfd8ee}.sk2 b{color:#fff}.sk2 small{color:#8fd8ff}
+.ult2{border:1px solid rgba(255,215,90,.5);background:rgba(255,200,60,.1)}
+#encyDet .wrow em{font-size:11px;color:#ffb0a0;white-space:nowrap}#encyDet .wrow b{white-space:normal;font-size:12px}
+.evo{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:4px 0 6px;touch-action:pan-x pan-y}
+.evn{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;background:rgba(255,255,255,.05);border:1px solid color-mix(in srgb,var(--rc) 50%,transparent);border-radius:12px;padding:4px 6px;color:#fff;cursor:pointer;font:inherit;width:92px}
+.evn.on{background:color-mix(in srgb,var(--rc) 25%,transparent);box-shadow:0 0 14px -2px var(--rc)}
+.evn canvas{width:60px;height:60px}.evn b{font:700 9px "Orbitron",sans-serif;text-align:center;word-break:break-all}.evn small{font-size:9.5px;color:#9fb3e0}
+.arr{color:#ffd75a;font-size:16px;flex:none}
+.estat{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:6px 0}
+.estat span{width:86px;flex:none;color:#cfd8ee;white-space:nowrap}
+.estat i{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.estat i b{display:block;height:100%;border-radius:4px}
+.estat em{width:52px;text-align:right;font:800 12px "Orbitron",sans-serif;font-style:normal;color:#fff}
+#encyDet,#encyDet td,#encyDet .sk2,#encyDet .wrow{text-align:left}
+#encyDet .card{display:block;text-align:left;align-items:stretch}
+.estat{width:100%}
+#encyDet .wrow{justify-content:space-between}
+.card.ltd{border:2px solid transparent!important;background:linear-gradient(180deg,rgba(60,30,90,.85),rgba(12,10,30,.95)) padding-box,linear-gradient(135deg,#ffd75a,#ff4a8a,#7ad7ff,#ffd75a) border-box!important;box-shadow:0 0 22px -4px rgba(255,90,160,.6)}
+.ltdTag{font:900 9.5px "Orbitron",sans-serif;letter-spacing:1px;color:#0a0e1c;background:linear-gradient(90deg,#ffd75a,#ff6ad5);border-radius:8px;padding:2px 8px;margin-bottom:3px;animation:pulse .8s infinite alternate}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
@@ -274,10 +329,11 @@ html,body{font-family:"Kanit","Segoe UI","Noto Sans Thai",Tahoma,sans-serif}
     <button class="badge" id="badge"><i id="netDot"></i><span id="badgeTxt">กำลังเชื่อมต่อ...</span></button>
     <div class="spacer"></div>
     <button class="btn gold" id="playBtn">▶ START</button>
-    <div class="grid3">
+    <div class="grid3 g4">
      <button class="btn tile" id="hangarBtn"><i>🛠</i><span>ร้านค้า</span></button>
      <button class="btn tile" id="baseBtn"><i>🛰</i><span>ฐานทัพ</span></button>
      <button class="btn tile hot" id="wbBtn"><i>👹</i><span>World Boss</span></button>
+     <button class="btn tile" id="encyBtn"><i>📖</i><span>สารานุกรม</span></button>
      <button class="btn tile" id="mapBtn"><i>🗺</i><span>แผนที่</span></button>
      <button class="btn tile" id="rankBtn"><i>🏆</i><span>อันดับ</span></button>
      <button class="btn tile" id="srvBtn"><i>🌐</i><span>เซิร์ฟเวอร์</span></button>
@@ -320,6 +376,16 @@ html,body{font-family:"Kanit","Segoe UI","Noto Sans Thai",Tahoma,sans-serif}
     <div id="wbRes" class="card wbRes" style="display:none"></div>
     <div id="wbRank" class="card"></div>
     <div id="wbBtns"><button class="btn red" id="wbGo">⚔ โจมตี</button><button class="btn ghost" id="wbBack">◀ กลับ</button></div>
+   </div>
+   <!-- ENCYCLOPEDIA -->
+   <div id="ency" class="screen dim">
+    <h2>📖 GUNDAM ENCYCLOPEDIA</h2>
+    <div class="encyBar"><input id="encyQ" type="search" placeholder="ค้นหา ชื่อ / รหัส / ภาค / นักบิน" autocomplete="off"><select id="encyTl"><option value="">ทุกจักรวาล</option></select></div>
+    <div class="rchips" id="encyR"></div>
+    <div id="encyCount"></div>
+    <div id="encyList"></div>
+    <button class="btn ghost" id="encyBack" style="margin-top:8px">◀ กลับ</button>
+    <div id="encyDet"></div>
    </div>
    <div id="toast"></div>
    <!-- LOGIN -->
@@ -554,6 +620,46 @@ const UA={ // mech id -> [ult, ability]
  ro37:['phoenix','drones'],vp38:['storm','lock'],hz39:['meteor','shock'],sg40:['blackhole','drones'],ap41:['judgment','dash'],ne42:['omega','snipe']
 };
 
+MECHS.push(
+ {id:'tg43',frame:'slim',name:'TG-43 TIGER GALE',th:'ไทเกอร์เกล พยัคฆ์พายุ',price:9500,hp:5,speed:430,power:3,weapon:'chain',wpn:'สายฟ้าลูกโซ่',head:'blade',wings:'kunai',
+  colors:{main:'#fff4e0',body:'#ff8a1a',trim:'#1a1a22',fin:'#ffd21f',eye:'#5affea',dark:'#3a2410',flame:'#ffb04a',beam:'#ffd04a'}},
+ {id:'aq44',frame:'heavy',name:'AQ-44 AQUA LEVIATHAN',th:'อควา เลวีอาธาน อสูรทะเลลึก',price:18000,hp:8,speed:300,power:3,weapon:'wave',wpn:'คลื่นบีมทะลวง',head:'dragon',wings:'tide',
+  colors:{main:'#e0f6ff',body:'#0a6ab0',trim:'#5affea',fin:'#7ad7ff',eye:'#ffef6a',dark:'#06243a',flame:'#5ae0ff',beam:'#5affea'}},
+ {id:'kn45',frame:'knight',name:'KN-45 KNIGHT AEGIS',th:'ไนท์อีจิส อัศวินโล่ทองคำ',price:27000,hp:7,speed:340,power:4,weapon:'saber',wpn:'ดาบบีมคู่ + โล่',head:'knight',wings:'halo',
+  colors:{main:'#f6f8ff',body:'#3a4a8a',trim:'#ffd75a',fin:'#ffe58a',eye:'#5ae0ff',dark:'#1a2040',flame:'#a8d8ff',beam:'#ffe08a'}},
+ {id:'vx46',frame:'std',name:'VX-46 VORTEX',th:'วอร์เท็กซ์ นักล่าหัวจรวด',price:36000,hp:6,speed:400,power:4,weapon:'homing',wpn:'มิสไซล์ติดตามรัว',head:'ace',wings:'thruster',
+  colors:{main:'#eaf0f8',body:'#2a3a4a',trim:'#ff4a6a',fin:'#ff9a3a',eye:'#7affb0',dark:'#141c24',flame:'#ff7a3a',beam:'#ff8a4a'}},
+ {id:'em47',frame:'knight',name:'EM-47 EMBER MONARCH',th:'เอมเบอร์โมนาร์ค ราชันเพลิง',price:44000,hp:7,speed:370,power:5,weapon:'flame',wpn:'เพลิงราชันทะลวง',head:'phoenix',wings:'phoenix',aura:'flame',
+  colors:{main:'#fff0e0',body:'#c8201a',trim:'#ffd75a',fin:'#ff9a2a',eye:'#ffef6a',dark:'#3a0a08',flame:'#ff7a1a',beam:'#ff9a3a'}},
+ {id:'cy48',frame:'slim',name:'CY-48 CYBER RONIN',th:'ไซเบอร์โรนิน ซามูไรนีออน',price:55000,hp:5,speed:470,power:4,weapon:'shuriken',wpn:'ดาวกระจายนีออน',head:'samurai',wings:'blades',aura:'spark',
+  colors:{main:'#1a1d2a',body:'#2ff6ff',trim:'#ff2fd0',fin:'#ff2fd0',eye:'#2ff6ff',dark:'#0a0b12',flame:'#2ff6ff',beam:'#ff4ae0'}},
+ {id:'gm49',frame:'heavy',name:'GM-49 GAIA MAMMOTH',th:'ไกอาแมมมอธ ป้อมปราการเดินได้',price:68000,hp:10,speed:280,power:5,weapon:'buster',wpn:'บัสเตอร์แคนนอนยักษ์',head:'mono',wings:'rough',arm:'cannon',
+  colors:{main:'#c8b48a',body:'#5a4a2a',trim:'#ff7a2a',fin:'#e8d0a0',eye:'#ff4a3a',dark:'#2a2010',flame:'#ffb04a',beam:'#ffb04a'}},
+ {id:'st50',frame:'knight',name:'ST-50 STARLIGHT SIREN',th:'สตาร์ไลท์ไซเรน เทพธิดาแห่งดวงดาว',price:88000,hp:6,speed:410,power:5,weapon:'rainbow',wpn:'บีมสายรุ้งดาวตก',head:'star',wings:'butterfly',aura:'glow',
+  colors:{main:'#fff4fe',body:'#b07aff',trim:'#5ae0ff',fin:'#ffd0f8',eye:'#ff6ad5',dark:'#2c1a4a',flame:'#e0a8ff',beam:'#ff9aea'}},
+ {id:'nx51',frame:'slim',name:'NX-51 NOX PHANTOM',th:'น็อกซ์แฟนทอม ภูตรัตติกาล',price:115000,hp:6,speed:450,power:5,weapon:'void',wpn:'กระสุนสุญญตา',head:'demon',wings:'bat',aura:'trans',
+  colors:{main:'#20212c',body:'#5a1aa8',trim:'#ff2a5a',fin:'#8a4aff',eye:'#ff2a5a',dark:'#08080e',flame:'#b04aff',beam:'#c04aff'}},
+ {id:'au52',frame:'knight',name:'AU-52 AURORA PALADIN',th:'ออโรร่าพาลาดิน ผู้พิทักษ์แสงเหนือ',price:160000,hp:8,speed:390,power:5,weapon:'holy',wpn:'ดาบศักดิ์สิทธิ์ + ขนนกติดตาม',head:'crown',wings:'seraph6',aura:'glow',
+  colors:{main:'#ffffff',body:'#2ad8a8',trim:'#ffd75a',fin:'#a8ffe8',eye:'#5affea',dark:'#0e3a32',flame:'#7affd8',beam:'#9affe8'}},
+ // ---- PATCH LIMITED: strongest special editions ----
+ {id:'zx53',limited:true,frame:'knight',name:'ZX-53 ZENITH ZERO-X',th:'เซนิธ ซีโร่-เอ็กซ์ จุดสูงสุดแห่งท้องฟ้า',price:400000,hp:9,speed:420,power:5,weapon:'xlaser',wpn:'เลเซอร์ไขว้ + ปืนใหญ่ไหล่',head:'v',wings:'feather',aura:'galaxy',arm:'cannon',glow:true,
+  colors:{main:'#ffffff',body:'#1e6ad6',trim:'#ffd75a',fin:'#ffffff',eye:'#5affea',dark:'#1a2a5a',flame:'#a8e8ff',beam:'#7ad7ff'}},
+ {id:'rg54',limited:true,frame:'knight',name:'RG-54 RAGNAROK ASURA',th:'แร็กนาร็อก อสูร เทพสงครามวันสิ้นโลก',price:550000,hp:10,speed:400,power:5,weapon:'trident',wpn:'ตรีศูลเพลิงอสูร',head:'demon',wings:'demon',aura:'flame',glow:true,
+  colors:{main:'#2a1a1a',body:'#d4141e',trim:'#ffd75a',fin:'#ff5a1a',eye:'#ffef6a',dark:'#120606',flame:'#ff5a1a',beam:'#ff3a1a'}},
+ {id:'cs55',limited:true,frame:'knight',name:'CS-55 CHRONO SERAPH',th:'โครโนเซราฟ ผู้หยุดกาลเวลา',price:750000,hp:10,speed:430,power:5,weapon:'prism',wpn:'ปริซึมกาลเวลาแตกแสง',head:'unihorn',wings:'seraph6',aura:'galaxy',glow:true,
+  colors:{main:'#f8fbff',body:'#7ad7ff',trim:'#ffd75a',fin:'#e8f6ff',eye:'#ff6ad5',dark:'#22305a',flame:'#bff4ff',beam:'#bff4ff'}},
+ {id:'ap56',limited:true,frame:'knight',name:'AP-56 APOCALYPSE DRAGON',th:'อะพอคาลิปส์ดราก้อน จักรพรรดิมังกรวันโลกาวินาศ',price:999999,hp:11,speed:440,power:5,weapon:'plasma',wpn:'พลาสม่ามังกร + ปืนใหญ่ไหล่',head:'dragon',wings:'dragon',aura:'trans',arm:'cannon',glow:true,
+  colors:{main:'#1a1420',body:'#ffb81c',trim:'#ff2a3a',fin:'#ffd75a',eye:'#ff2a3a',dark:'#0a0608',flame:'#ffb81c',beam:'#ffcf4a'}}
+);
+Object.assign(ULT,{
+ celestial:{n:'CELESTIAL ARRAY',s:'CELESTIAL<br>ARRAY',th:'เลเซอร์วงโคจร → หอกแสง → ฝนลำแสง'},
+ ragnarok:{n:'RAGNAROK',s:'RAGNA<br>ROK',th:'ฟ้าผ่า → แสงสวรรค์ → ซูเปอร์โนวา'},
+ infinity:{n:'INFINITY ZERO',s:'INFINITY<br>ZERO',th:'หยุดเวลาทั้งจอ แล้วปลดพลังโอเมก้า'},
+ apocalypse:{n:'APOCALYPSE',s:'APOCA<br>LYPSE',th:'อุกกาบาต + หลุมดำ + ซูเปอร์โนวา'}
+});
+Object.assign(UA,{tg43:['storm','snipe'],aq44:['freeze','lock'],kn45:['judgment','lock'],vx46:['swarm','dash'],em47:['phoenix','snipe'],
+ cy48:['blade','beam'],gm49:['meteor','drones'],st50:['orbital','shock'],nx51:['blackhole','dash'],au52:['lance','drones'],
+ zx53:['celestial','beam'],rg54:['ragnarok','shock'],cs55:['infinity','drones'],ap56:['apocalypse','snipe']});
 MECHS.sort((a,b)=>a.price-b.price);
 const getMech=id=>MECHS.find(m=>m.id===id)||MECHS[0];
 
@@ -2643,7 +2749,12 @@ function burstExecute(){
  if(!P||!P.alive)return;
  const u=P.m.ult||'rain',col=P.m.colors.beam;
  flash=0.9;shake=22;sfx('burst');
- ({rain:uRain,nova:uNova,lance:uLance,storm:uStorm,meteor:uMeteor,blackhole:uBlackhole,blade:uBlade,swarm:uSwarm,orbital:uOrbital,freeze:uFreeze,phoenix:uPhoenix,judgment:uJudgment,omega:uOmega}[u]||uRain)(col);
+ ({rain:uRain,nova:uNova,lance:uLance,storm:uStorm,meteor:uMeteor,blackhole:uBlackhole,blade:uBlade,swarm:uSwarm,orbital:uOrbital,freeze:uFreeze,phoenix:uPhoenix,judgment:uJudgment,omega:uOmega,
+  celestial:c=>{uOrbital(c);setTimeoutGame(()=>{if(P&&P.alive){uLance(c);sfx('burst');}},0.7);setTimeoutGame(()=>{if(P&&P.alive)uRain(c);},1.5);},
+  ragnarok:c=>{uStorm(c);setTimeoutGame(()=>{if(P&&P.alive){uJudgment(c);sfx('burst');}},0.8);setTimeoutGame(()=>{if(P&&P.alive){uNova(c);sfx('bigboom');}},1.7);},
+  infinity:c=>{uFreeze(c);setTimeoutGame(()=>{if(P&&P.alive){uOmega(c);sfx('burst');}},1.0);},
+  apocalypse:c=>{uMeteor(c);setTimeoutGame(()=>{if(P&&P.alive){uBlackhole(c);}},0.6);setTimeoutGame(()=>{if(P&&P.alive){uNova(c);uRain(c);sfx('bigboom');}},2.2);}
+ }[u]||uRain)(col);
  addText(P.x,P.y-60,(ULT[u]||ULT.rain).n+'!!','#ffd75a',22);
 }
 function uRain(col){
@@ -3063,7 +3174,7 @@ function render(dt){
   {const g=ctx.createRadialGradient(W/2,H*0.5,60,W/2,H*0.5,H*0.75);g.addColorStop(0,'rgba(2,4,14,.35)');g.addColorStop(1,'rgba(2,4,14,.75)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
   if(!th.space){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(W/2+50,H*0.5+130,80,24,0,0,TAU);ctx.fill();}
   if(state==='menu'||state==='hangar'){ctx.save();ctx.translate(W/2,H*0.5+112);ctx.scale(1,.26);ctx.strokeStyle='rgba(120,200,255,.55)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,100,0,TAU);ctx.stroke();ctx.setLineDash([12,14]);ctx.lineDashOffset=-t*46;ctx.strokeStyle='rgba(255,215,90,.55)';ctx.beginPath();ctx.arc(0,0,124,0,TAU);ctx.stroke();ctx.restore();}
-  if(state==='base'||state==='wb'){ctx.setTransform(1,0,0,1,0,0);return;}
+  if(state==='base'||state==='wb'||state==='ency'){ctx.setTransform(1,0,0,1,0,0);return;}
   ctx.save();ctx.translate(W/2,H*0.5+Math.sin(t*1.5)*8);{const ms=3.4*Math.min(1,(m.pv||1.1)/1.05);ctx.scale(ms,ms);}drawMech(ctx,m,t,1);ctx.restore();
   ctx.setTransform(1,0,0,1,0,0);return;
  }
@@ -3223,7 +3334,7 @@ function updSkills(){if(!P)return;
 
 /* ================== SCREENS ================== */
 function showScreen(id){
- for(const s of['menu','hangar','pause','over','login','rank','servers','map','base','wb'])$(s).classList.toggle('show',s===id);
+ for(const s of['menu','hangar','pause','over','login','rank','servers','map','base','wb','ency'])$(s).classList.toggle('show',s===id);
  updateBadge();
  refreshCoins();$('toast').classList.remove('show');
  $('menuCP').textContent=teamStats().cp.toLocaleString();
@@ -3318,9 +3429,9 @@ function buildHangar(){
  const L=$('list');L.innerHTML='';
  MECHS.forEach(m=>{
   const owned=save.owned.includes(m.id),sel=save.sel===m.id;
-  const d=document.createElement('div');d.className='card'+(sel?' sel':'');
+  const d=document.createElement('div');d.className='card'+(sel?' sel':'')+(m.limited?' ltd':'');
   const bm=owned?buildMech(m.id):m;
-  d.innerHTML=`<canvas width="240" height="240"></canvas><div class="nm">${m.name}</div><div class="th">${m.th}</div><div class="wp">⚡ ${m.wpn}</div>${bm.nParts?`<div class="ptag">🔧 ใส่ชิ้นส่วน ${bm.nParts} ชิ้น</div>`:''}
+  d.innerHTML=`${m.limited?'<div class="ltdTag">★ PATCH LIMITED</div>':''}<canvas width="240" height="240"></canvas><div class="nm">${m.name}</div><div class="th">${m.th}</div><div class="wp">⚡ ${m.wpn}</div>${bm.nParts?`<div class="ptag">🔧 ใส่ชิ้นส่วน ${bm.nParts} ชิ้น</div>`:''}
    ${statBar('เกราะ',m.hp/12)}${statBar('ความเร็ว',(m.speed-250)/180)}${statBar('พลังยิง',m.power/5)}`;
   const b=document.createElement('button');b.className='btn small '+(sel?'ghost':owned?'':'gold');
   if(sel){b.textContent='✔ ใช้งานอยู่';b.disabled=true;b.style.filter='none';}
@@ -3505,6 +3616,83 @@ function drawWBHud(){
  if(f>0){const g=ctx.createLinearGradient(26,0,26+bw,0);g.addColorStop(0,'#ff2a4a');g.addColorStop(1,'#ffb02a');rr(26,97,Math.max(3,bw*f),3,1.5);ctx.fillStyle=g;ctx.fill();}
 }
 
+/* ================== GUNDAM ENCYCLOPEDIA (data-driven: data/mobile_suits.json) ================== */
+const MSDB={units:[],byId:{},loaded:false,loading:false,err:'',meta:null};
+const RAR=['N','R','SR','SSR','UR','LR'],RCOL={N:'#9aa3b8',R:'#5ae08a',SR:'#4ab4ff',SSR:'#b07aff',UR:'#ffb02a',LR:'#ff4a8a'};
+let encyQ='',encyTl='',encyR='',encySel=null;
+async function loadMSDB(){
+ if(MSDB.loaded||MSDB.loading)return;MSDB.loading=true;MSDB.err='';renderEncy();
+ const files=['data/mobile_suits.json','data/mobile_suits_extra.json'];
+ try{
+  for(const f of files){
+   let r;try{r=await fetch(f,{cache:'no-cache'});}catch(e){if(f===files[0])throw e;continue;}
+   if(!r.ok){if(f===files[0])throw new Error('HTTP '+r.status);continue;}
+   const d=await r.json();if(f===files[0])MSDB.meta=d;
+   for(const u of (d.units||[]))if(u&&u.id&&u.canon&&u.game&&!MSDB.byId[u.id]){MSDB.byId[u.id]=u;MSDB.units.push(u);}
+  }
+  MSDB.loaded=true;
+ }catch(e){console.warn(e);MSDB.err=location.protocol==='file:'?'เปิดจากไฟล์ในเครื่องโหลดฐานข้อมูลไม่ได้ — เปิดผ่านเว็บไซต์ของเกม':'โหลดฐานข้อมูลไม่สำเร็จ ลองใหม่อีกครั้ง';}
+ MSDB.loading=false;
+ const sel=$('encyTl');if(sel&&sel.options.length<=1){const tls=[...new Set(MSDB.units.map(u=>u.canon.timeline))].sort();for(const t of tls){const o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o);}}
+ renderEncy();
+}
+function msArt(u){const a=u.game.art||{},b=MECHS[0];return Object.assign({},b,{id:'ms_'+u.id,frame:a.frame||'std',head:a.head||'v',wings:a.wings||'fins',colors:Object.assign({},b.colors,a.colors||{}),aura:a.aura||null,arm:'rifle',shield:'std',glow:false});}
+function drawArt(cvs,u,size){const c=cvs.getContext('2d'),S2=cvs.width/size;c.setTransform(S2,0,0,S2,0,0);c.clearRect(0,0,size,size);
+ const rc=RCOL[u.game.rarity]||'#5ae0ff',g=c.createRadialGradient(size/2,size/2,4,size/2,size/2,size/2);g.addColorStop(0,rc+'55');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,size,size);
+ c.translate(size/2,size*0.54);const k=size/82;c.scale(k,k);try{drawMech(c,msArt(u),1.3,0.6);}catch(e){}}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const safeUrl=u=>/^https:\/\/[\w.-]+\//.test(u||'')?u:'';
+function encyMatch(u){const c=u.canon,q=encyQ.trim().toLowerCase();
+ if(encyTl&&c.timeline!==encyTl)return false;if(encyR&&u.game.rarity!==encyR)return false;if(!q)return true;
+ return [c.name,c.modelNumber,c.animeSeries,c.timeline,(c.pilots||[]).join(' '),c.faction,u.game.rarity,String(c.year)].join(' ').toLowerCase().includes(q);}
+let encyIO=null;
+function renderEncy(){
+ const L=$('encyList');if(!L)return;L.textContent='';
+ if(MSDB.loading){L.appendChild(el('div','encyMsg','กำลังโหลดฐานข้อมูล Mobile Suit...'));return;}
+ if(MSDB.err){L.appendChild(el('div','encyMsg',MSDB.err));return;}
+ const list=MSDB.units.filter(encyMatch);$('encyCount').textContent=list.length+' / '+MSDB.units.length+' ยูนิต';
+ if(!list.length){L.appendChild(el('div','encyMsg','ไม่พบหุ่นที่ค้นหา'));return;}
+ if(encyIO)encyIO.disconnect();
+ encyIO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const cv=e.target;encyIO.unobserve(cv);drawArt(cv,MSDB.byId[cv.dataset.id],100);}},{root:L,rootMargin:'200px'}):null;
+ for(const u of list){const c=u.canon,d=el('div','card ecard');d.style.setProperty('--rc',RCOL[u.game.rarity]);
+  const cv=document.createElement('canvas');cv.width=200;cv.height=200;cv.dataset.id=u.id;d.appendChild(cv);
+  d.appendChild(el('span','rb',u.game.rarity));d.appendChild(el('div','nm',c.name));d.appendChild(el('div','md',c.modelNumber));d.appendChild(el('div','sr',c.animeSeries+' ('+c.year+')'));
+  d.onclick=()=>{sfx('click');openMS(u.id);};L.appendChild(d);
+  if(encyIO)encyIO.observe(cv);else drawArt(cv,u,100);}
+}
+function statRow(lbl,v,max,col){return `<div class="estat"><span>${lbl}</span><i><b style="width:${Math.round(clamp(v/max,0,1)*100)}%;background:${col}"></b></i><em>${v.toLocaleString()}</em></div>`;}
+function openMS(id){
+ const u=MSDB.byId[id];if(!u)return;encySel=id;const c=u.canon,g=u.game,s=g.stats,ev=u.evolution||{},D=$('encyDet');
+ const line=MSDB.units.filter(x=>x.evolution&&x.evolution.line===ev.line).sort((a,b)=>(a.evolution.stage||0)-(b.evolution.stage||0));
+ const VK={base:'รุ่นปกติ',upgrade:'รุ่นอัปเกรด',special:'รุ่นพิเศษ'};
+ let h=`<button class="btn ghost small" id="encyClose" style="position:sticky;top:0;float:right;z-index:2">✕</button>
+  <div class="edHead"><canvas id="edCv" width="320" height="320"></canvas><div><span class="rb big" style="--rc:${RCOL[g.rarity]}">${esc(g.rarity)}</span>
+  <h3>${esc(c.name)}</h3><div class="md">${esc(c.modelNumber)} · ${esc(VK[ev.variant]||'')}</div></div></div>
+  <div class="card edSec"><div class="edT">📘 ข้อมูลต้นฉบับ <small>(จาก Gundam Wiki)</small></div><table class="edTab">
+  <tr><th>Unique ID</th><td>${esc(u.id)}</td></tr><tr><th>Model Number</th><td>${esc(c.modelNumber)}</td></tr><tr><th>Timeline</th><td>${esc(c.timeline)}</td></tr>
+  <tr><th>Anime Series</th><td>${esc(c.animeSeries)} (${esc(c.year)})</td></tr><tr><th>Pilot</th><td>${esc((c.pilots||[]).join(', ')||'-')}</td></tr>
+  <tr><th>Faction</th><td>${esc(c.faction)}</td></tr><tr><th>Unit Type</th><td>${esc([c.unitType,c.production,c.usage].filter(Boolean).join(' · '))}</td></tr>
+  ${c.manufacturer?`<tr><th>Manufacturer</th><td>${esc(c.manufacturer)}</td></tr>`:''}${c.mechanicalDesigner?`<tr><th>Mech Designer</th><td>${esc(c.mechanicalDesigner)}</td></tr>`:''}
+  <tr><th>Armaments</th><td>${(c.armaments||[]).map(esc).join('<br>')||'-'}</td></tr></table>
+  <div class="edLinks">${safeUrl(c.sourceUrl)?`<a href="${esc(safeUrl(c.sourceUrl))}" target="_blank" rel="noopener noreferrer">🔗 แหล่งข้อมูล (Source URL)</a>`:''}
+  ${c.referenceImage&&safeUrl(c.referenceImage.url)?`<a href="${esc(safeUrl(c.referenceImage.url))}" target="_blank" rel="noopener noreferrer">🖼 ภาพอ้างอิงต้นฉบับ</a>`:''}</div>
+  <div class="edNote">ภาพอ้างอิงคือภาพหลักจากหน้าของ ${esc(c.wikiTitle||c.name)} เอง เปิดดูเพื่อศึกษาเท่านั้น ไม่ได้นำมาใช้ในเกม · ภาพการ์ดในเกมเป็นงานวาดต้นฉบับของ MECHA STRIKE</div></div>
+  <div class="card edSec"><div class="edT">🎮 ข้อมูลเกม <small>(ค่าที่ออกแบบเพื่อสมดุลเกม ไม่ใช่ข้อมูลต้นฉบับ)</small></div>
+  ${statRow('⚔ Attack',s.attack,400,'#ff6a5a')}${statRow('🛡 Defense',s.defense,400,'#5ae0ff')}${statRow('❤ HP',s.hp,3800,'#3aff8a')}${statRow('🚀 Speed',s.speed,400,'#ffd75a')}${statRow('⚡ Energy',s.energy,400,'#b07aff')}
+  <div class="edSub">อาวุธ (Weapon List)</div>${(g.weapons||[]).map(w=>`<div class="wrow"><b>${esc(w.name)}</b><em>${esc(w.type)} · ${esc(w.power)}${w.energy?' · EN '+esc(w.energy):''}</em></div>`).join('')}
+  <div class="edSub">สกิลพิเศษ (Special Skills)</div>${(g.specialSkills||[]).map(k=>`<div class="sk2"><b>${esc(k.name)}</b> <small>${esc(k.th||'')}</small><div>${esc(k.desc||'')}</div></div>`).join('')}
+  <div class="edSub">ท่าไม้ตาย (Ultimate Skill)</div><div class="sk2 ult2"><b>${esc(g.ultimate&&g.ultimate.name)}</b> <small>พลัง ${esc(g.ultimate&&g.ultimate.power)} · EN ${esc(g.ultimate&&g.ultimate.energyCost)}</small></div></div>
+  <div class="card edSec"><div class="edT">🧬 Evolution / Upgrade Tree</div><div class="evo">`;
+ line.forEach((x,i)=>{h+=(i?'<span class="arr">➜</span>':'')+`<button class="evn${x.id===id?' on':''}" data-id="${esc(x.id)}" style="--rc:${RCOL[x.game.rarity]}"><canvas width="120" height="120" data-id="${esc(x.id)}"></canvas><b>${esc(x.canon.modelNumber)}</b><small>${esc(VK[x.evolution.variant]||'')} · ${esc(x.game.rarity)}</small></button>`;});
+ h+='</div></div>';
+ D.innerHTML=h;D.classList.add('show');D.scrollTop=0;
+ drawArt($('edCv'),u,160);
+ D.querySelectorAll('.evn canvas').forEach(cv=>drawArt(cv,MSDB.byId[cv.dataset.id],60));
+ D.querySelectorAll('.evn').forEach(b=>b.onclick=()=>{sfx('click');openMS(b.dataset.id);});
+ $('encyClose').onclick=()=>{sfx('click');D.classList.remove('show');encySel=null;};
+}
+function openEncy(){state='ency';showScreen('ency');sfx('click');if(!MSDB.loaded)loadMSDB();else renderEncy();}
+
 /* ================== INPUT ================== */
 addEventListener('keydown',e=>{
  if(e.target&&e.target.tagName==='INPUT'){if(e.key==='Enter'){if(state==='login'){if($('authBox').style.display!=='none')sbAuth('in');else doLogin();}else if(state==='servers')joinRoom();}return;}
@@ -3530,7 +3718,7 @@ cv.addEventListener('pointermove',e=>{
 });
 const endPtr=e=>{if(e.pointerId===ptr.id)ptr.on=false;};
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
-document.addEventListener('touchmove',e=>{if(!e.target.closest('#list,.panel,#partList,#partsView,#statsView,#base,#wb'))e.preventDefault();},{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('#list,.panel,#partList,#partsView,#statsView,#base,#wb,#encyList,#encyDet,.evo'))e.preventDefault();},{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 
 function pauseGame(){state='pause';ptr.on=false;showScreen('pause');}
@@ -3542,7 +3730,11 @@ tap('tabMech',()=>{hangarTab='mech';sfx('click');buildHangar();});
 tap('tabParts',()=>{hangarTab='parts';tryOn=null;sfx('click');buildHangar();});
 tap('tabStats',()=>{hangarTab='stats';sfx('click');buildHangar();});
 tap('baseBtn',()=>openBase());tap('baseBack',()=>{sfx('click');state='menu';showScreen('menu');});tap('mineBtn',()=>claimMine());
-tap('wbBtn',()=>openWB());tap('wbBack',()=>{sfx('click');state='menu';showScreen('menu');});tap('wbGo',()=>startWB());
+tap('wbBtn',()=>openWB());tap('encyBtn',()=>openEncy());tap('encyBack',()=>{sfx('click');$('encyDet').classList.remove('show');state='menu';showScreen('menu');});
+{const R=$('encyR');for(const r of ['',...RAR]){const b=document.createElement('button');b.textContent=r||'ALL';b.style.setProperty('--rc',r?RCOL[r]:'#cfd8ee');if(!r)b.classList.add('on');
+  b.onclick=()=>{encyR=r;R.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));sfx('click');renderEncy();};R.appendChild(b);}}
+$('encyQ').addEventListener('input',()=>{encyQ=$('encyQ').value;clearTimeout(renderEncy.t);renderEncy.t=setTimeout(renderEncy,150);});
+$('encyTl').addEventListener('change',()=>{encyTl=$('encyTl').value;renderEncy();});tap('wbBack',()=>{sfx('click');state='menu';showScreen('menu');});tap('wbGo',()=>startWB());
 tap('hangarBtn',()=>{sfx('click');state='hangar';buildHangar();showScreen('hangar');});
 tap('overHangarBtn',()=>{sfx('click');state='hangar';buildHangar();showScreen('hangar');});
 tap('backBtn',()=>{sfx('click');state='menu';showScreen('menu');});
