@@ -20,11 +20,11 @@ cv.addEventListener('pointerdown',e=>{
 });
 cv.addEventListener('pointermove',e=>{
  if(!ptr.on||e.pointerId!==ptr.id)return;e.preventDefault();
- const [x,y]=toGame(e.clientX,e.clientY);ptr.px=ptr.ox+(x-ptr.sx)*1.25;ptr.py=ptr.oy+(y-ptr.sy)*1.25;
+ const [x,y]=toGame(e.clientX,e.clientY);ptr.px=ptr.ox+(x-ptr.sx)*CFG.sens;ptr.py=ptr.oy+(y-ptr.sy)*CFG.sens;
 });
 const endPtr=e=>{if(e.pointerId===ptr.id)ptr.on=false;};
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
-document.addEventListener('touchmove',e=>{if(!e.target.closest('#list,.panel,#partList,#partsView,#statsView,#base,#wb,#encyList,#encyDet,.evo'))e.preventDefault();},{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('#list,.panel,#partList,#partsView,#statsView,#base,#wb,#encyList,#encyDet,.evo,.scroll'))e.preventDefault();},{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 
 function pauseGame(){state='pause';ptr.on=false;showScreen('pause');}
@@ -67,4 +67,4 @@ tap('joinBtn',()=>joinRoom());
 tap('createBtn',()=>createRoom());
 document.addEventListener('pointerdown',()=>initAudio(),{passive:true});
 document.addEventListener('keydown',()=>initAudio());
-tap('muteBtn',()=>{save.muted=!save.muted;persist();initAudio();applyMute();showScreen('menu');});
+

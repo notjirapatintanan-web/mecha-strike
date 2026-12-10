@@ -1,13 +1,12 @@
 "use strict";
 /* ================== SCREENS ================== */
 function showScreen(id){
- for(const s of['menu','hangar','pause','over','login','rank','servers','map','base','wb','ency'])$(s).classList.toggle('show',s===id);
+ for(const s of document.querySelectorAll('.screen'))s.classList.toggle('show',s.id===id);
  updateBadge();
  refreshCoins();$('toast').classList.remove('show');
  $('menuCP').textContent=teamStats().cp.toLocaleString();
  $('bestTxt').textContent=save.best.toLocaleString();
  const m=getMech(save.sel);$('menuMech').textContent='หุ่นที่ใช้: '+m.name+' — '+m.wpn;
- $('muteBtn').textContent=save.muted?'🔇':'🔊';
 }
 function gameOver(){
  if(wbMode){wbFinish();return;}
@@ -228,8 +227,8 @@ async function wbFetch(){
  }catch(e){console.warn(e);}
 }
 function wbPush(){
- const w=wbData();if(NET.backend!=='sb'||NET.mode!=='online'||!NET.uid||!prof().callsign)return;
- queueTask('wb',async()=>{chk(await NET.sb.from('world_boss').upsert({user_id:NET.uid,season:w.season,best:Math.min(w.best,999999999),total:Math.min(w.total,99999999999),tries:Math.min(w.tries,100000),updated_at:nowIso()}));wbFetch();});
+ if(!RUN)return;
+ runSubmit({dmg:Math.round(wbRaw*WB_MUL)}).then(res=>{if(wbResult)wbResult.net=runMsg(res);if(state==='wb')renderWB();wbFetch();});
 }
 function renderWB(){
  const th=THEMES[wbIdx()],w=wbData(),online=NET.backend==='sb'&&NET.mode==='online';
@@ -241,7 +240,7 @@ function renderWB(){
  const sum=rows.reduce((a,r)=>a+num(r.total),0),meId=NET.uid;
  $('wbComm').innerHTML=online?`🌍 ดาเมจรวมทุกคนสัปดาห์นี้: <b>${sum.toLocaleString()}</b> · นักบิน ${rows.length} คน`:`🔌 ออฟไลน์/ยังไม่ล็อกอิน: อันดับเก็บเฉพาะในเครื่องนี้ (ล็อกอินเพื่อแข่งกับเพื่อน)`;
  const R=$('wbRes');
- if(wbResult){R.style.display='block';R.innerHTML=`<small style="color:#9fb3e0;letter-spacing:2px">RESULT</small><div class="big">${wbResult.dmg.toLocaleString()}</div>${wbResult.newBest?'<div class="newbest">★ NEW PERSONAL BEST ★</div>':''}<div style="font-size:13px;color:#cfd8ee">${wbResult.coins?'รางวัล '+coinHTML(wbResult.coins):'ครบโควตาเหรียญวันนี้แล้ว (คะแนนยังนับ)'}</div>`;}
+ if(wbResult){R.style.display='block';R.innerHTML=`<small style="color:#9fb3e0;letter-spacing:2px">RESULT</small><div class="big">${wbResult.dmg.toLocaleString()}</div>${wbResult.newBest?'<div class="newbest">★ NEW PERSONAL BEST ★</div>':''}<div style="font-size:13px;color:#cfd8ee">${wbResult.coins?'รางวัล '+coinHTML(wbResult.coins):'ครบโควตาเหรียญวันนี้แล้ว (คะแนนยังนับ)'}</div>${wbResult.net?'<div class="omis" style="color:#8fd8ff">'+wbResult.net+'</div>':''}`;}
  else R.style.display='none';
  if(!online&&w.best>0)rows.push({user_id:'local',best:w.best,total:w.total,profiles:{callsign:prof().callsign||'YOU'}});
  rows.sort((a,b)=>num(b.best)-num(a.best));

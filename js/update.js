@@ -26,7 +26,7 @@ function update(dt){
   P.x=clamp(P.x,22,W-22);P.y=clamp(P.y,60,H-40);
   P.tilt+=(clamp((P.x-ox)/(dt*spd+0.001),-1,1)*0.18-P.tilt)*Math.min(1,dt*10);
   if(P.inv>0)P.inv-=dt;if(P.shield>0)P.shield-=dt;
-  P.fireT-=dt;let guard=0;while(P.fireT<=0&&guard++<3)fireWeapon();
+  P.fireT-=dt;if(CFG.auto||ptr.on||keys.KeyJ||keys.KeyZ){let guard=0;while(P.fireT<=0&&guard++<3)fireWeapon();}else if(P.fireT<0)P.fireT=0;
   specials(dt);
   skillsUpdate(dt);
   // funnels / shield bits
@@ -65,12 +65,12 @@ function update(dt){
   let hit=false;
   for(const e of enemies){if(e.hp<=0)continue;if(b.hitSet&&b.hitSet.has(e))continue;
    const rr=e.r+b.r,dy2=b.kind==='laser'?Math.max(0,Math.abs(b.y-e.y)-(b.len||0)/2):b.y-e.y;
-   if((b.x-e.x)**2+dy2*dy2<rr*rr){e.hp-=b.dmg;e.flash=.08;hit=true;
+   if((b.x-e.x)**2+dy2*dy2<rr*rr){{const dd=critDmg(b);e.hp-=dd;dmgPop(e.x,e.y-e.r*0.6,dd);}e.flash=.08;hit=true;
     if(b.pierce){(b.hitSet||(b.hitSet=new Set())).add(e);}
     parts.push({x:b.x,y:b.y,vx:rand(-40,40),vy:rand(-40,40),life:.15,max:.15,size:6,col:b.col,kind:'flash'});
     if(e.hp<=0)killEnemy(e);if(!b.pierce)break;}}
   if(boss&&!(b.hitSet&&b.hitSet.has(boss))){const dx=(b.x-boss.x)/1.25,dy=b.y-boss.y;const rr=boss.r+b.r;
-   if(dx*dx+dy*dy<rr*rr&&boss.y>0){{const dd=(b.bf!==undefined?bossFrac(b.bf):b.dmg);if(boss.wb)wbRaw+=dd;else boss.hp-=dd;}boss.flash=.06;hit=true;score+=2;
+   if(dx*dx+dy*dy<rr*rr&&boss.y>0){{const dd=(b.bf!==undefined?bossFrac(b.bf):critDmg(b));if(boss.wb)wbRaw+=dd;else boss.hp-=dd;dmgPop(b.x,b.y-10,dd);}boss.flash=.06;hit=true;score+=2;
     if(b.pierce)(b.hitSet||(b.hitSet=new Set())).add(boss);
     parts.push({x:b.x,y:b.y,vx:rand(-60,60),vy:rand(-60,60),life:.15,max:.15,size:7,col:b.col,kind:'flash'});
     if(boss.hp<=0){killBoss();}}}

@@ -10,18 +10,20 @@ function initAudio(){
   noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const comp=AC.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=12;comp.ratio.value=7;comp.attack.value=0.003;comp.release.value=0.22;
   const master=AC.createGain();master.gain.value=save.muted?0:0.95;comp.connect(master);master.connect(AC.destination);
-  const sfxB=AC.createGain();sfxB.connect(comp);
+  const sfxV=AC.createGain();sfxV.gain.value=CFG.sfx;sfxV.connect(comp);const sfxB=AC.createGain();sfxB.connect(sfxV);
   const rev=AC.createConvolver();rev.buffer=makeImpulse(3.2,2.4);const revLP=AC.createBiquadFilter();revLP.type='lowpass';revLP.frequency.value=2400;
-  const revG=AC.createGain();revG.gain.value=0.6;rev.connect(revLP);revLP.connect(revG);revG.connect(comp);
+  const revG=AC.createGain();revG.gain.value=0.6;rev.connect(revLP);revLP.connect(revG);revG.connect(comp);const sfxR=AC.createGain();sfxR.gain.value=CFG.sfx;sfxR.connect(rev);
   const dist=AC.createWaveShaper();dist.curve=distCurve(22);dist.oversample='2x';const distG=AC.createGain();distG.gain.value=0.55;dist.connect(distG);distG.connect(sfxB);
   const duck=AC.createGain();duck.connect(comp);
-  const mus=AC.createGain();mus.gain.value=0;mus.connect(duck);
-  const musRev=AC.createGain();musRev.gain.value=0.5;mus.connect(musRev);musRev.connect(rev);
+  const musV=AC.createGain();musV.gain.value=CFG.mus;musV.connect(duck);
+  const mus=AC.createGain();mus.gain.value=0;mus.connect(musV);
+  const musRev=AC.createGain();musRev.gain.value=0.5;musV.connect(musRev);musRev.connect(rev);
   const mdist=AC.createWaveShaper();mdist.curve=distCurve(14);const mdG=AC.createGain();mdG.gain.value=0.5;mdist.connect(mdG);mdG.connect(mus);
-  MB={comp,master,sfx:sfxB,rev,dist,duck,mus,mdist};
+  MB={comp,master,sfx:sfxB,rev,dist,duck,mus,mdist,sfxV,sfxR,musV};
  }catch(e){AC=null;}}
  if(AC&&AC.state==='suspended')AC.resume();
 }
+function applyVol(){if(!MB)return;const n=AC.currentTime;MB.sfxV.gain.setTargetAtTime(CFG.sfx,n,0.05);MB.sfxR.gain.setTargetAtTime(CFG.sfx,n,0.05);MB.musV.gain.setTargetAtTime(CFG.mus,n,0.05);}
 function applyMute(){if(!MB)return;MB.master.gain.setTargetAtTime(save.muted?0:0.95,AC.currentTime,0.05);}
 /* one voice: oscillator or noise -> optional filter -> envelope -> bus (+reverb send) */
 function V(o){
@@ -37,7 +39,7 @@ function V(o){
  if(o.hold)g.gain.setValueAtTime(v,t+atk+o.hold);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
  let out=g;if(o.pan&&AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=o.pan;g.connect(p);out=p;}
  if(o.mus)out.connect(o.dist?MB.mdist:MB.mus);
- else{out.connect(o.dist?MB.dist:MB.sfx);if(o.rev){const s=AC.createGain();s.gain.value=o.rev;out.connect(s);s.connect(MB.rev);}}
+ else{out.connect(o.dist?MB.dist:MB.sfx);if(o.rev){const s=AC.createGain();s.gain.value=o.rev;out.connect(s);s.connect(MB.sfxR);}}
  if(o.noise)src.start(t,Math.random()*1.5);else src.start(t);src.stop(t+dur+0.05);
 }
 function duck(to,rec){if(!MB)return;const n=AC.currentTime,g=MB.duck.gain;g.cancelScheduledValues(n);g.setTargetAtTime(to,n,0.02);g.setTargetAtTime(1,n+0.15,rec/3);}

@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#02030a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MECHA STRIKE">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <title>MECHA STRIKE : Galaxy Force</title>
@@ -21,7 +28,7 @@
    <!-- MENU -->
    <div id="menu" class="screen show">
     <div class="coinbar"><svg class="ci"><use href="#ico-coin"/></svg><div><small>เหรียญ</small><b class="coinTxt">0</b></div></div>
-    <button id="muteBtn" class="btn ghost small">🔊</button>
+    <button id="setBtn" class="btn ghost small" aria-label="ตั้งค่า">⚙</button>
     <div class="logo">MECHA<br>STRIKE</div>
     <div class="sub">GALAXY FORCE</div>
     <div class="tag" id="menuMech">AX-01</div>
@@ -29,14 +36,17 @@
     <button class="badge" id="badge"><i id="netDot"></i><span id="badgeTxt">กำลังเชื่อมต่อ...</span></button>
     <div class="spacer"></div>
     <button class="btn gold" id="playBtn">▶ START</button>
-    <div class="grid3 g4">
+    <div class="grid3 g5">
      <button class="btn tile" id="hangarBtn"><i>🛠</i><span>ร้านค้า</span></button>
-     <button class="btn tile" id="baseBtn"><i>🛰</i><span>ฐานทัพ</span></button>
+     <button class="btn tile" id="misBtn"><i>🎯</i><span>ภารกิจ</span></button>
+     <button class="btn tile hot" id="coopBtn"><i>🤝</i><span>Co-op</span></button>
      <button class="btn tile hot" id="wbBtn"><i>👹</i><span>World Boss</span></button>
-     <button class="btn tile" id="encyBtn"><i>📖</i><span>สารานุกรม</span></button>
-     <button class="btn tile" id="mapBtn"><i>🗺</i><span>แผนที่</span></button>
+     <button class="btn tile" id="baseBtn"><i>🛰</i><span>ฐานทัพ</span></button>
+     <button class="btn tile" id="socBtn"><i>👥</i><span>เพื่อน/กิลด์</span></button>
      <button class="btn tile" id="rankBtn"><i>🏆</i><span>อันดับ</span></button>
      <button class="btn tile" id="srvBtn"><i>🌐</i><span>เซิร์ฟเวอร์</span></button>
+     <button class="btn tile" id="encyBtn"><i>📖</i><span>สารานุกรม</span></button>
+     <button class="btn tile" id="mapBtn"><i>🗺</i><span>แผนที่</span></button>
     </div>
     <div class="hint">คะแนนสูงสุด: <b id="bestTxt">0</b><br>⌨️ ลูกศร/WASD · Q E R สกิล · Space ฟูลเบิร์สต์ &nbsp;|&nbsp; 📱 ลากนิ้ว ยิงออโต้</div>
    </div>
@@ -134,10 +144,63 @@
     <div class="panel" id="mapList"></div>
     <button class="btn ghost" id="mapBack">◀ กลับ</button>
    </div>
+   <!-- SETTINGS -->
+   <div id="settings" class="screen dim">
+    <h2>⚙ ตั้งค่า</h2>
+    <div class="panel scroll setp">
+     <div class="setg"><h4>🎨 กราฟิก</h4>
+      <div class="seg" id="setQ"><button data-v="0">ต่ำ<small>ลื่นสุด</small></button><button data-v="1">กลาง<small>สมดุล</small></button><button data-v="2">สูง<small>สวยสุด</small></button></div>
+      <div class="srow"><span>ตัวเลขดาเมจ</span><label class="sw"><input type="checkbox" id="setDmg"><i></i></label></div>
+      <div class="srow"><span>จอสั่นตอนระเบิด</span><label class="sw"><input type="checkbox" id="setShake"><i></i></label></div>
+     </div>
+     <div class="setg"><h4>🔊 เสียง</h4>
+      <div class="srow"><span>เพลง</span><input type="range" id="setMus" min="0" max="100" step="5"><b id="setMusV">80</b></div>
+      <div class="srow"><span>เอฟเฟกต์</span><input type="range" id="setSfx" min="0" max="100" step="5"><b id="setSfxV">100</b></div>
+      <div class="srow"><span>ปิดเสียงทั้งหมด</span><label class="sw"><input type="checkbox" id="setMute"><i></i></label></div>
+     </div>
+     <div class="setg"><h4>🎮 การควบคุม</h4>
+      <div class="srow"><span>ยิงอัตโนมัติ</span><label class="sw"><input type="checkbox" id="setAuto"><i></i></label></div>
+      <div class="sub2" id="setAutoH"></div>
+      <div class="srow"><span>ความไวการลากนิ้ว</span><input type="range" id="setSens" min="80" max="200" step="5"><b id="setSensV">125</b></div>
+      <div class="srow"><span>สั่นเมื่อโดนยิง (มือถือ)</span><label class="sw"><input type="checkbox" id="setVib"><i></i></label></div>
+     </div>
+     <div class="setg"><h4>📲 แอปและอื่นๆ</h4>
+      <button class="btn small" id="installBtn">📲 ติดตั้งเป็นแอปบนเครื่อง</button>
+      <div class="sub2" id="installHint"></div>
+      <button class="btn small ghost" id="tutBtn">🎓 ดูวิธีเล่นอีกครั้ง</button>
+      <div class="sub2" id="verTxt"></div>
+     </div>
+    </div>
+    <button class="btn ghost" id="setBack">◀ กลับ</button>
+   </div>
+   <!-- MISSIONS -->
+   <div id="missions" class="screen dim">
+    <div class="coinbar"><svg class="ci"><use href="#ico-coin"/></svg><div><small>เหรียญ</small><b class="coinTxt">0</b></div></div>
+    <h2>🎯 ภารกิจ</h2>
+    <div class="tabs"><button class="tab on" id="tabDaily">📅 รายวัน</button><button class="tab" id="tabAch">🏅 ความสำเร็จ</button></div>
+    <div class="panel scroll" id="misList"></div>
+    <button class="btn ghost" id="misBack">◀ กลับ</button>
+   </div>
+   <!-- SOCIAL -->
+   <div id="social" class="screen dim">
+    <h2>👥 เพื่อน & กิลด์</h2>
+    <div class="tabs"><button class="tab on" id="tabFr">👫 เพื่อน</button><button class="tab" id="tabGd">🛡 กิลด์</button><button class="tab" id="tabGr">🏆 อันดับกิลด์</button></div>
+    <div class="panel scroll" id="socList"></div>
+    <button class="btn ghost" id="socBack">◀ กลับ</button>
+   </div>
+   <!-- CO-OP LOBBY -->
+   <div id="coop" class="screen dim">
+    <h2>🤝 CO-OP 2 คน</h2>
+    <div class="panel scroll" id="coopBox"></div>
+    <button class="btn ghost" id="coopBack">◀ กลับ</button>
+   </div>
+   <!-- TUTORIAL -->
+   <div id="tut"><div class="tutBox"><small id="tutN">STEP 1</small><b id="tutT"></b><span id="tutD"></span><div class="tutBar"><i id="tutP"></i></div></div><button id="tutSkip">ข้าม ▸</button></div>
    <!-- PAUSE -->
    <div id="pause" class="screen dim">
     <h2>⏸ พักเกม</h2>
     <button class="btn gold" id="resumeBtn">▶ เล่นต่อ</button>
+    <button class="btn ghost" id="pauseSetBtn">⚙ ตั้งค่า</button>
     <button class="btn red" id="quitBtn">ออกจากการรบ</button>
    </div>
    <!-- GAME OVER -->
@@ -147,11 +210,14 @@
     <div id="oBest" class="newbest" style="display:none">★ NEW RECORD ★</div>
     <div class="row">ด่านที่ไปถึง <b id="oStage">1</b></div>
     <div class="row">ศัตรูที่ทำลาย <b id="oKills">0</b></div>
+    <div class="row">เฉียดกระสุน (GRAZE) <b id="oGraze">0</b></div>
     <div class="row">เหรียญที่เก็บได้ <b id="oCoins">0</b></div>
     <div class="row">โบนัสคะแนน <b id="oBonus">0</b></div>
     <div class="row" style="color:#8fd8ff">อันดับใน <span id="oSrv" style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">S1</span> <b id="oRank" style="color:#8fd8ff">-</b></div>
+    <div id="oNet" class="omis" style="color:#8fd8ff"></div>
     <div class="row" style="color:#ffd75a">เหรียญทั้งหมด <b id="oTotal" style="color:#ffd75a">0</b></div>
-    <div style="height:12px"></div>
+    <div id="oMis" class="omis"></div>
+    <div style="height:8px"></div>
     <button class="btn gold" id="restartBtn">↻ RESTART</button>
     <div class="btnrow"><button class="btn half" id="overHangarBtn" style="width:150px">🛠 ซื้อ/เปลี่ยนหุ่น</button><button class="btn half" id="overRankBtn" style="width:150px">🏆 ดูอันดับ</button></div>
     <button class="btn ghost" id="menuBtn">เมนูหลัก</button>
@@ -185,6 +251,12 @@
 <script src="js/ency.js"></script>
 <script src="js/input.js"></script>
 <script src="js/online.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/feel.js"></script>
+<script src="js/missions.js"></script>
+<script src="js/anticheat.js"></script>
+<script src="js/social.js"></script>
+<script src="js/coop.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

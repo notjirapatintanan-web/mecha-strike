@@ -186,7 +186,7 @@ function chainHit(x,y,n,dmg,col='#bff4ff',range=250){const pts=[[x,y]],hit=new S
  if(pts.length>1)bolts.push({pts,t:.18,col});return pts.length-1;}
 function bombExecute(){flash=0.8;shake=18;sfx('bigboom');
  for(const b of eb)parts.push({x:b.x,y:b.y,vx:0,vy:-40,life:.4,max:.4,size:3,col:'#ff8a4a',kind:'spark'});eb.length=0;
- for(const e of enemies.slice())hitE(e,30*(1+stage*0.3));if(boss)hitB(boss.maxHp*0.05);
+ for(const e of enemies.slice())hitE(e,30*(1+stage*0.3));if(boss)hitB(bossFrac(0.05));
  for(const [sz,c] of[[520,'#ff4a4a'],[380,'#ffb040'],[240,'#ffffff']])parts.push({x:P.x,y:P.y,vx:0,vy:0,life:.9,max:.9,size:sz,col:c,kind:'ring'});
  addText(P.x,P.y-50,'MEGA BOMB!!','#ff6a4a',24);}
 function swUpdate(dt){const s=P.sw;if(!s||!P.alive)return;s.t-=dt;if(s.t<=0){P.sw=null;P.opt=null;return;}

@@ -32,8 +32,13 @@ function queueTask(key,fn){
 function queueWrite(path,getData){queueTask(path,()=>NET.db.doc(path).set(getData()));}
 const chk=r=>{if(r&&r.error)throw r.error;return r;};
 const nowIso=()=>new Date().toISOString();
-function partsPayload(){const B=baseObj();return{owned:save.parts.slice(0,120),load:JSON.parse(JSON.stringify(save.load)),base:{lv:Object.assign({},B.lv),claim:B.claim}};}
-function mergeParts(d){if(!d||typeof d!=='object')return;
+function partsPayload(){const B=baseObj();return{owned:save.parts.slice(0,120),load:JSON.parse(JSON.stringify(save.load)),base:{lv:Object.assign({},B.lv),claim:B.claim},prog:{st:save.st||{},ach:save.ach||{},dm:save.dm||null}};}
+function mergeProg(g){if(!g||typeof g!=='object')return;save.st=save.st||{};save.ach=save.ach||{};
+ if(g.st&&typeof g.st==='object')for(const k in g.st){const v=Math.min(1e12,Math.max(0,+g.st[k]||0));if(/^[a-z]{2,10}$/.test(k)&&v>(save.st[k]||0))save.st[k]=v;}
+ if(g.ach&&typeof g.ach==='object')for(const k in g.ach){const v=Math.min(10,g.ach[k]|0);if(/^[a-z]{2,10}$/.test(k)&&v>(save.ach[k]|0))save.ach[k]=v;}
+ const d=g.dm;if(d&&typeof d==='object'&&(d.d|0)>0){const cur=save.dm;if(!cur||cur.d<d.d)save.dm={d:d.d|0,p:Object.assign({},d.p),c:Array.isArray(d.c)?d.c.filter(i=>i>=0&&i<3).slice(0,3):[],b:d.b?1:0};
+  else if(cur.d===d.d){for(const k in d.p)cur.p[k]=Math.max(cur.p[k]|0,d.p[k]|0);if(Array.isArray(d.c))cur.c=[...new Set([...cur.c,...d.c.filter(i=>i>=0&&i<3)])];if(d.b)cur.b=1;}}}
+function mergeParts(d){if(!d||typeof d!=='object')return;mergeProg(d.prog);
  if(d.base&&typeof d.base==='object'&&d.base.lv&&typeof d.base.lv==='object'){const B=baseObj();for(const id in BLD){const v=Math.min(BLD[id].max,d.base.lv[id]|0);if(v>(B.lv[id]|0))B.lv[id]=v;}const cl=+d.base.claim||0;if(cl>B.claim&&cl<=Date.now()+60000)B.claim=cl;}
  if(Array.isArray(d.owned))save.parts=[...new Set([...save.parts,...d.owned.filter(id=>partById(id))])];
  if(d.load&&typeof d.load==='object')for(const mid in d.load){if(!MECHS.some(m=>m.id===mid)||save.load[mid])continue;const lo=d.load[mid],o={};
@@ -48,8 +53,8 @@ function saveProfile(){
  persist();if(NET.mode!=='online'||!prof().callsign)return;
  if(NET.backend==='sb'){queueTask('profile',async()=>{const p=prof(),sb=NET.sb,t=nowIso();
    chk(await sb.from('profiles').upsert({id:NET.uid,callsign:p.callsign,mech:String(p.mech||'ax01').slice(0,12),updated_at:t}));
-   const rows=p.servers.filter(x=>/^[A-Za-z0-9-]{2,8}$/.test(x)).map(x=>({user_id:NET.uid,server:x,best:num(p.best[x]),stage:Math.min(num(p.stage[x]),9999),updated_at:t}));
-   if(rows.length)chk(await sb.from('scores').upsert(rows));
+   const rows=p.servers.filter(x=>/^[A-Za-z0-9-]{2,8}$/.test(x)).map(x=>({server:x}));
+   /* scores are written only by the server-side run check (js/anticheat.js); here we just drop rows for servers we left */
    chk(await sb.from('scores').delete().eq('user_id',NET.uid).not('server','in','('+rows.map(r=>r.server).join(',')+')'));
    sbRefresh();});return;}
  queueWrite('players/'+NET.uid,profilePayload);
@@ -64,7 +69,7 @@ function goOffline(reason){
 async function sbInit(){
  NET.backend='sb';
  try{
-  const sb=window.supabase.createClient(SB_URL,SB_KEY);NET.sb=sb;
+  const sb=window.supabase.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:40}}});NET.sb=sb;
   sb.auth.onAuthStateChange((ev,session)=>{
    if(ev==='SIGNED_IN'&&session&&session.user&&NET.uid!==session.user.id)setTimeout(()=>sbAfterLogin(session.user),0);
   });
@@ -114,7 +119,7 @@ async function sbRefresh(){
 }
 function resetLocal(){
  const muted=save.muted;
- save={coins:0,owned:['ax01'],sel:'ax01',best:0,muted,parts:[],load:{},base:null,wb:null,profile:{callsign:'',servers:['s1'],cur:'s1',best:{},stage:{},mech:'ax01'},localBoard:[]};
+ save={coins:0,owned:['ax01'],sel:'ax01',best:0,muted,parts:[],load:{},base:null,wb:null,profile:{callsign:'',servers:['s1'],cur:'s1',best:{},stage:{},mech:'ax01'},localBoard:[],st:{},ach:{},dm:null};
 }
 async function sbAuth(kind){
  if(!NET.sb){$('authErr').textContent='ยังเชื่อมต่อเซิร์ฟเวอร์ไม่ได้';return;}

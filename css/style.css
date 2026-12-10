@@ -80,7 +80,7 @@ h2{font-size:28px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
 #burstBtn{position:absolute;right:14px;bottom:20px;width:82px;height:82px;border-radius:50%;border:3px solid rgba(255,255,255,.35);
  background:radial-gradient(circle,#333a52,#141827);color:#777;font-weight:900;font-size:12px;letter-spacing:1px;pointer-events:auto;cursor:pointer;line-height:1.2}
 #burstBtn.ready{color:#2a1a00;background:radial-gradient(circle,#fff3b0,#ffb800);border-color:#fff;box-shadow:0 0 25px #ffcc33;animation:pulse .5s infinite alternate}
-#muteBtn{position:absolute;top:14px;left:14px;pointer-events:auto}
+#setBtn{position:absolute;top:14px;left:14px;pointer-events:auto;font-size:18px}
 .badge{pointer-events:auto;cursor:pointer;background:rgba(0,0,0,.55);border:1px solid rgba(140,200,255,.45);border-radius:20px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;color:#cfe6ff;margin-top:6px;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .badge i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#888;margin-right:6px;vertical-align:middle}
 .badge i.on{background:#3aff8a;box-shadow:0 0 8px #3aff8a}.badge i.off{background:#ffb02a}
@@ -297,3 +297,89 @@ html,body{font-family:"Kanit","Segoe UI","Noto Sans Thai",Tahoma,sans-serif}
 #encyDet .wrow{justify-content:space-between}
 .card.ltd{border:2px solid transparent!important;background:linear-gradient(180deg,rgba(60,30,90,.85),rgba(12,10,30,.95)) padding-box,linear-gradient(135deg,#ffd75a,#ff4a8a,#7ad7ff,#ffd75a) border-box!important;box-shadow:0 0 22px -4px rgba(255,90,160,.6)}
 .ltdTag{font:900 9.5px "Orbitron",sans-serif;letter-spacing:1px;color:#0a0e1c;background:linear-gradient(90deg,#ffd75a,#ff6ad5);border-radius:8px;padding:2px 8px;margin-bottom:3px;animation:pulse .8s infinite alternate}
+/* ===== v6: settings, missions, tutorial, social, co-op ===== */
+.grid3.g5{grid-template-columns:repeat(5,1fr);width:350px;gap:6px}
+.grid3.g5 .tile{padding:8px 1px 7px}
+.grid3.g5 .tile i{font-size:21px}
+.grid3.g5 .tile span{font-size:9.8px;white-space:nowrap}
+.tile.dot::after{content:'';position:absolute;top:5px;right:6px;width:9px;height:9px;border-radius:50%;background:#ff3a5a;box-shadow:0 0 8px #ff3a5a;animation:pulse .7s infinite alternate}
+.setp{text-align:left}
+.setg{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:10px 12px;margin:0 0 10px}
+.setg h4{font:800 13px "Kanit",sans-serif;color:#ffd75a;margin:0 0 8px;letter-spacing:.5px}
+.setg .btn.small{width:100%;margin:4px 0}
+.srow{display:flex;align-items:center;gap:10px;min-height:38px;font-size:14px;color:#dbe4fa}
+.srow span{flex:1}
+.srow b{width:44px;text-align:right;font:700 12px "Orbitron",sans-serif;color:#8fd8ff}
+.srow input[type=range]{flex:1.3;accent-color:#5b8dff;height:28px}
+.sub2{font-size:11.5px;color:#8c97b4;margin:-2px 0 6px;line-height:1.5}
+.seg{display:flex;gap:6px;margin-bottom:6px}
+.seg button{flex:1;pointer-events:auto;cursor:pointer;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#cfd8ee;font:700 14px "Kanit",sans-serif;padding:8px 2px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.seg button small{font-size:10px;font-weight:400;opacity:.75}
+.seg button.on{background:linear-gradient(135deg,#4f8dff,#5b4dff);color:#fff;border-color:rgba(255,255,255,.35)}
+.sw{position:relative;display:inline-block;width:48px;height:28px;flex:none;pointer-events:auto;cursor:pointer}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw i{position:absolute;inset:0;border-radius:20px;background:rgba(255,255,255,.15);transition:.2s}
+.sw i::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.sw input:checked+i{background:linear-gradient(135deg,#2affb0,#3ad8ff)}
+.sw input:checked+i::after{left:23px}
+.mhead{font-size:12px;color:#8fd8ff;margin:0 0 8px;text-align:left}
+.mrow{display:flex;align-items:center;gap:10px;text-align:left;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:9px 10px;margin-bottom:8px}
+.mrow.ready{border-color:#ffd75a;box-shadow:0 0 0 1px #ffd75a inset,0 0 18px -6px rgba(255,200,60,.7)}
+.mrow.done{opacity:.55}
+.mrow .mi{font-size:24px;width:32px;text-align:center;flex:none}
+.mrow .mm{flex:1;min-width:0}
+.mrow .mm b{display:block;font-size:13.5px;line-height:1.3}
+.mrow .mm small{display:block;font-size:11px;color:#9fb3e0}
+.mrow .mm small.mp{font-family:"Orbitron",sans-serif;font-size:9.5px;color:#cfd8ee;margin-top:2px}
+.mbar{height:6px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:5px;overflow:hidden}
+.mbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb02a,#ffe15a);border-radius:4px}
+.mrow .mclaim{flex:none;width:92px;padding:9px 4px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:3px}
+.mrow .mclaim .ci,.omis .ci{width:14px;height:14px}
+.omis{font-size:12.5px;color:#ffd75a;min-height:4px;margin-top:4px}
+#tut{position:absolute;left:50%;top:96px;transform:translateX(-50%);width:min(92%,380px);display:none;z-index:40;pointer-events:none}
+#tut.show{display:block;animation:fade .3s ease}
+.tutBox{background:linear-gradient(135deg,rgba(18,34,80,.93),rgba(54,26,96,.93));border:1px solid rgba(255,215,90,.6);border-radius:16px;padding:10px 14px 12px;text-align:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}
+.tutBox small{display:block;font:700 9.5px "Orbitron",sans-serif;color:#ffd75a;letter-spacing:1px}
+.tutBox b{display:block;font-size:17px;margin:2px 0}
+.tutBox span{display:block;font-size:12.5px;line-height:1.5;color:#dbe4fa}
+.tutBar{height:5px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
+.tutBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2affb0,#3ad8ff);transition:width .15s}
+#tutSkip{pointer-events:auto;position:absolute;right:6px;top:-30px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);color:#cfd8ee;border-radius:12px;padding:4px 10px;font:600 12px "Kanit",sans-serif;cursor:pointer}
+.sk.tutHi{animation:tutHi .6s infinite alternate;z-index:5}
+@keyframes tutHi{from{transform:scale(1);filter:drop-shadow(0 0 0 #ffd75a)}to{transform:scale(1.18);filter:drop-shadow(0 0 14px #ffd75a)}}
+/* social + co-op */
+.frow{display:flex;align-items:center;gap:10px;text-align:left;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:7px 10px;margin-bottom:8px}
+.frow canvas{width:52px;height:52px;flex:none}
+.frow .fm{flex:1;min-width:0}
+.frow .fm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frow .fm small{display:block;font-size:11px;color:#9fb3e0}
+.frow .fb{display:flex;gap:5px;flex:none}
+.frow .fb .btn{width:auto;padding:7px 9px;font-size:12px}
+.on-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3aff8a;box-shadow:0 0 8px #3aff8a;margin-right:4px}
+.off-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#59617a;margin-right:4px}
+.sbox{display:flex;gap:6px;margin:0 0 10px}
+.sbox input{flex:1;min-width:0;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;font:600 14px "Kanit",sans-serif;padding:9px 12px;pointer-events:auto}
+.sbox .btn{width:auto;margin:0;padding:9px 14px;font-size:13px}
+.shead{font:800 12.5px "Kanit",sans-serif;color:#ffd75a;margin:12px 0 6px;text-align:left}
+.empty{font-size:12.5px;color:#8c97b4;padding:10px;text-align:center}
+.gcard{background:linear-gradient(160deg,rgba(90,60,160,.35),rgba(20,16,50,.6));border:1px solid rgba(180,140,255,.4);border-radius:16px;padding:12px;margin-bottom:10px;text-align:left}
+.gcard h3{margin:0;font-size:18px}
+.gcard .gtag{font:700 11px "Orbitron",sans-serif;color:#ffd75a}
+.gcard .glv{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:12px;color:#cfd8ee}
+.gcard .glv .mbar{flex:1;margin:0}
+.gcard .gperk{font-size:12px;color:#7affb0}
+.lobby{display:flex;gap:10px;justify-content:center;margin:8px 0}
+.lslot{flex:1;max-width:170px;border-radius:16px;border:1px dashed rgba(255,255,255,.3);padding:8px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:#9fb3e0}
+.lslot.full{border-style:solid;border-color:rgba(120,200,255,.5);background:rgba(60,110,200,.12);color:#fff}
+.lslot canvas{width:96px;height:96px}
+.lslot b{font-size:13px}
+.code{font:900 30px "Orbitron",sans-serif;letter-spacing:6px;color:#ffd75a;text-shadow:0 0 18px rgba(255,200,60,.5);margin:4px 0}
+.cstat{font-size:12px;color:#8fd8ff;min-height:18px;margin:4px 0}
+#inviteBar{position:absolute;left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .3s;z-index:70;width:min(92%,360px);background:linear-gradient(135deg,rgba(20,60,40,.97),rgba(20,40,90,.97));border:1px solid #3aff8a;border-radius:16px;padding:10px 12px;text-align:center;font-size:14px;pointer-events:auto;box-shadow:0 10px 30px -10px rgba(0,0,0,.8)}
+#inviteBar.show{transform:translate(-50%,0)}
+#inviteBar .ivb{display:flex;gap:8px;justify-content:center;margin-top:8px}
+#inviteBar .btn{width:auto;margin:0}
+.frow.me{border-color:#ffd75a}
+.frow .gdmg{font:700 12px "Orbitron",sans-serif;color:#ffd75a}
+.gcard .sbox input{background:rgba(0,0,0,.4)}
+.gcard .btnrow .btn{flex:1;min-width:0}

@@ -60,14 +60,14 @@ function drawWarp(){
 function render(dt){
  const spd=state==='play'?260:120;
  ctx.setTransform(S*DPR,0,0,S*DPR,0,0);
- if(shake>0){ctx.translate(rand(-shake,shake),rand(-shake,shake));}
+ if(shake>0&&CFG.shake){ctx.translate(rand(-shake,shake),rand(-shake,shake));}
  drawBG(dt,spd);
  if(state!=='play'&&state!=='pause'&&state!=='over'){
   const m=buildMech(save.sel),t=performance.now()/1000,th=curTheme();
   {const g=ctx.createRadialGradient(W/2,H*0.5,60,W/2,H*0.5,H*0.75);g.addColorStop(0,'rgba(2,4,14,.35)');g.addColorStop(1,'rgba(2,4,14,.75)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
   if(!th.space){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(W/2+50,H*0.5+130,80,24,0,0,TAU);ctx.fill();}
   if(state==='menu'||state==='hangar'){ctx.save();ctx.translate(W/2,H*0.5+112);ctx.scale(1,.26);ctx.strokeStyle='rgba(120,200,255,.55)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,100,0,TAU);ctx.stroke();ctx.setLineDash([12,14]);ctx.lineDashOffset=-t*46;ctx.strokeStyle='rgba(255,215,90,.55)';ctx.beginPath();ctx.arc(0,0,124,0,TAU);ctx.stroke();ctx.restore();}
-  if(state==='base'||state==='wb'||state==='ency'){ctx.setTransform(1,0,0,1,0,0);return;}
+  if(NOMECH.has(state)){ctx.setTransform(1,0,0,1,0,0);return;}
   ctx.save();ctx.translate(W/2,H*0.5+Math.sin(t*1.5)*8);{const ms=3.4*Math.min(1,(m.pv||1.1)/1.05);ctx.scale(ms,ms);}drawMech(ctx,m,t,1);ctx.restore();
   ctx.setTransform(1,0,0,1,0,0);return;
  }
@@ -134,7 +134,7 @@ function render(dt){
    ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();}}
  ctx.restore();ctx.globalAlpha=1;
  ctx.textAlign='center';ctx.textBaseline='middle';
- for(const t of texts){ctx.globalAlpha=Math.min(1,t.life*2);ctx.font=`900 ${t.size}px ${FD}`;ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.8)';ctx.strokeText(t.txt,t.x,t.y);ctx.fillStyle=t.col;ctx.fillText(t.txt,t.x,t.y);}
+ for(const t of texts){ctx.globalAlpha=Math.min(1,t.life*2);ctx.font=`900 ${t.pop?Math.round(t.size*(1+Math.max(0,t.life-0.45)*2)):t.size}px ${FD}`;ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.8)';ctx.strokeText(t.txt,t.x,t.y);ctx.fillStyle=t.col;ctx.fillText(t.txt,t.x,t.y);}
  ctx.globalAlpha=1;
  ctx.setTransform(S*DPR,0,0,S*DPR,0,0);
  if(flash>0){ctx.fillStyle=`rgba(255,255,255,${Math.min(0.7,flash)})`;ctx.fillRect(0,0,W,H);}
