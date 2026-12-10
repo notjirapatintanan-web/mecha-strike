@@ -43,7 +43,7 @@ h2{font-size:28px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
 .newbest{color:#ff6ad5;font-weight:900;letter-spacing:2px;animation:pulse .6s infinite alternate;margin:4px 0}
 @keyframes pulse{from{opacity:.5;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
 #hangar{justify-content:flex-start;padding:16px 12px 12px}
-#hangar h2{margin-top:6px}
+#hangar h2{margin-top:6px;align-self:flex-start;margin-left:6px;font-size:22px}
 #list{width:100%;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:6px 2px 12px}
 .card{background:linear-gradient(180deg,rgba(40,60,110,.55),rgba(10,16,36,.85));border:2px solid rgba(120,160,255,.25);border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .card.sel{border-color:#ffd75a;box-shadow:0 0 18px rgba(255,200,60,.45)}
@@ -56,6 +56,34 @@ h2{font-size:28px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
 .stat i{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
 .stat i b{display:block;height:100%;background:linear-gradient(90deg,#3bd6ff,#9b7bff)}
 .card .btn{margin-top:7px;width:100%}
+.tabs{display:flex;gap:6px;width:100%;margin:2px 0 6px}
+.tab{flex:1;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#cfd8ee;border-radius:12px;padding:9px 4px;font:600 14px "Kanit",sans-serif;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,#4f8dff,#5b4dff);color:#fff;border-color:rgba(255,255,255,.3);box-shadow:0 6px 18px -8px rgba(80,110,255,.8)}
+#partsView{display:none;width:100%;flex:1;min-height:0;flex-direction:column}
+#partsView.show{display:flex}
+.pvTop{display:flex;gap:8px;align-items:center;background:radial-gradient(circle at 25% 50%,rgba(80,130,255,.28),rgba(255,255,255,.03) 60%);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:4px 10px 4px 2px}
+.pvTop canvas{width:150px;height:150px;flex:none}
+.pvInfo{flex:1;min-width:0;text-align:left}
+.pvInfo small{font-size:10px;color:#8fd8ff;font-family:"Orbitron","Kanit",sans-serif;letter-spacing:1px}
+.pvInfo b{display:block;font-family:"Orbitron","Kanit",sans-serif;font-size:13px;margin-bottom:4px}
+.srow{display:flex;align-items:center;gap:4px;font-size:10.5px;color:#aab6d3;margin:2px 0}
+.srow span{width:62px}
+.srow i{flex:1;height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.srow i b{display:block;height:100%;margin:0;background:linear-gradient(90deg,#3bd6ff,#9b7bff)}
+.srow em{font-style:normal;width:56px;text-align:right;color:#fff;font-size:10.5px}
+.srow em u{text-decoration:none;color:#3aff8a}.srow em u.neg{color:#ff6a7a}
+.slots{display:flex;gap:4px;margin:8px 0 2px}
+.slot{flex:1;position:relative;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#cfd8ee;border-radius:12px;padding:5px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-family:inherit}
+.slot span{font-size:18px;line-height:1.1}.slot small{font-size:9.5px}
+.slot.on{background:rgba(80,140,255,.3);border-color:#7ab0ff;color:#fff}
+.slot.eq::after{content:'';position:absolute;top:4px;right:5px;width:6px;height:6px;border-radius:50%;background:#3aff8a;box-shadow:0 0 6px #3aff8a}
+#partList{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 2px 10px}
+.pcard{cursor:pointer;padding:6px}
+.pcard canvas{width:100px;height:100px}
+.pcard .nm{font-size:12px}.pcard .th{font-size:11px;margin-bottom:2px}
+.pcard .bn{font-size:10.5px;color:#7affb0;min-height:28px;line-height:1.3}
+.pcard.try{border-color:#5ae0ff;box-shadow:0 0 0 1px #5ae0ff,0 8px 24px -10px rgba(90,224,255,.7)}
+.card .ptag{font-size:10.5px;color:#7affb0;margin-bottom:2px}
 #hud{position:absolute;inset:0;pointer-events:none;display:none}
 #hud.show{display:block}
 #pauseBtn{position:absolute;top:74px;right:10px;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;font-size:18px;pointer-events:auto;cursor:pointer}
@@ -167,8 +195,15 @@ html,body{font-family:"Kanit","Segoe UI","Noto Sans Thai",Tahoma,sans-serif}
    <div id="hangar" class="screen dim">
     <div class="coinbar">🪙 <span class="coinTxt">0</span></div>
     <h2>🛠 HANGAR</h2>
-    <div class="hint" style="margin:0 0 6px">เก็บเหรียญ 🪙 จากการรบ แล้วนำมาซื้อหุ่นรุ่นใหม่</div>
+    <div class="tabs"><button class="tab on" id="tabMech">🤖 หุ่น</button><button class="tab" id="tabParts">🔧 ชิ้นส่วนอัปเกรด</button></div>
     <div id="list"></div>
+    <div id="partsView">
+     <div class="pvTop"><canvas id="pvCv" width="320" height="320"></canvas>
+      <div class="pvInfo"><small>กำลังแต่ง</small><b id="pvName"></b><div id="pvStats"></div></div></div>
+     <div class="slots" id="slotBar"></div>
+     <div class="hint" id="pvHint" style="margin:2px 0">แตะการ์ดเพื่อลองใส่ · ซื้อครั้งเดียวใช้ได้กับหุ่นทุกตัว</div>
+     <div id="partList"></div>
+    </div>
     <button class="btn ghost" id="backBtn">◀ กลับ</button>
    </div>
    <!-- LOGIN -->
@@ -280,42 +315,126 @@ function resize(){
 const SKEY='mechaStrikeGF_save_v1';
 let save={coins:0,owned:['ax01'],sel:'ax01',best:0,muted:false};
 try{const s=JSON.parse(localStorage.getItem(SKEY));if(s&&s.owned)save=Object.assign(save,s);}catch(e){}
+if(!Array.isArray(save.parts))save.parts=[];if(!save.load||typeof save.load!=='object')save.load={};
 function persist(){try{localStorage.setItem(SKEY,JSON.stringify(save))}catch(e){}if(typeof pushCloud==='function')pushCloud();}
 
 /* ================== MECH DATA ================== */
 // colors: main / body(chest) / trim / fin / eye / dark / flame / beam
 const MECHS=[
- {id:'ax01',name:'AX-01 STRIKER',th:'สไตรเกอร์ (รุ่นเริ่มต้น)',price:0,hp:5,speed:320,power:2,weapon:'twin',wpn:'บีมไรเฟิลคู่',head:'v',wings:'fins',
+ {id:'ax01',frame:'std',name:'AX-01 STRIKER',th:'สไตรเกอร์ (รุ่นเริ่มต้น)',price:0,hp:5,speed:320,power:2,weapon:'twin',wpn:'บีมไรเฟิลคู่',head:'v',wings:'fins',
   colors:{main:'#eef2f8',body:'#2457d6',trim:'#d8262f',fin:'#ffd21f',eye:'#3dff8b',dark:'#4a5468',flame:'#4cc3ff',beam:'#ff6ad5'}},
- {id:'zx07',name:'ZX-07 STORMBIRD',th:'สตอร์มเบิร์ด',price:500,hp:5,speed:340,power:3,weapon:'spread',wpn:'บีมกระจาย 5 ทาง',head:'v',wings:'binder',
+ {id:'zx07',frame:'std',name:'ZX-07 STORMBIRD',th:'สตอร์มเบิร์ด',price:500,hp:5,speed:340,power:3,weapon:'spread',wpn:'บีมกระจาย 5 ทาง',head:'v',wings:'binder',
   colors:{main:'#f2f4fa',body:'#1d2c6b',trim:'#e0402a',fin:'#ffcf3a',eye:'#5affc8',dark:'#3a3f55',flame:'#7ad7ff',beam:'#7affea'}},
- {id:'cr09',name:'CR-09 CRIMSON FANG',th:'คริมสัน แฟง',price:1200,hp:4,speed:420,power:3,weapon:'rapid',wpn:'แมชชีนกันความเร็วสูง',head:'horn',wings:'booster',
+ {id:'cr09',frame:'slim',name:'CR-09 CRIMSON FANG',th:'คริมสัน แฟง',price:1200,hp:4,speed:420,power:3,weapon:'rapid',wpn:'แมชชีนกันความเร็วสูง',head:'horn',wings:'booster',
   colors:{main:'#e0354a',body:'#8a1022',trim:'#ffb0b8',fin:'#ffd700',eye:'#ff3df0',dark:'#3a1418',flame:'#ff9a3c',beam:'#ffde4a'}},
- {id:'sx00',name:'SX-00 WHITE SERAPH',th:'ไวท์เซราฟ (ปีกหนาม)',price:2500,hp:6,speed:350,power:4,weapon:'laser',wpn:'เมก้าลำแสงทะลวง',head:'mono',wings:'spike',pv:1.0,
+ {id:'sx00',frame:'knight',name:'SX-00 WHITE SERAPH',th:'ไวท์เซราฟ (ปีกหนาม)',price:2500,hp:6,speed:350,power:4,weapon:'laser',wpn:'เมก้าลำแสงทะลวง',head:'mono',wings:'spike',pv:1.0,
   colors:{main:'#f5f6f8',body:'#15161c',trim:'#d4a52a',fin:'#e8bd45',eye:'#ff4a6a',dark:'#2b2d36',flame:'#ffd36a',beam:'#ffe27a'}},
- {id:'gx99',name:'GX-99 GOLD EMPEROR',th:'โกลด์เอ็มเพอเรอร์',price:4500,hp:7,speed:330,power:4,weapon:'funnel',wpn:'ฟันเนลบีมอัตโนมัติ',head:'crown',wings:'halo',pv:1.1,
+ {id:'gx99',frame:'knight',name:'GX-99 GOLD EMPEROR',th:'โกลด์เอ็มเพอเรอร์',price:4500,hp:7,speed:330,power:4,weapon:'funnel',wpn:'ฟันเนลบีมอัตโนมัติ',head:'crown',wings:'halo',pv:1.1,
   colors:{main:'#f0c75a',body:'#1b1b22',trim:'#fff1c2',fin:'#fffbe0',eye:'#5affff',dark:'#5a4317',flame:'#ffe27a',beam:'#ffd24a'}},
- {id:'dx13',name:'DX-13 NIGHT REAPER',th:'ไนท์รีปเปอร์',price:8000,hp:6,speed:390,power:5,weapon:'homing',wpn:'มิสไซล์ติดตาม + บีม',head:'blade',wings:'bat',pv:1.1,
+ {id:'dx13',frame:'slim',name:'DX-13 NIGHT REAPER',th:'ไนท์รีปเปอร์',price:8000,hp:6,speed:390,power:5,weapon:'homing',wpn:'มิสไซล์ติดตาม + บีม',head:'blade',wings:'bat',pv:1.1,
   colors:{main:'#2a2d3a',body:'#5b1f9a',trim:'#b04dff',fin:'#d7b2ff',eye:'#ff3d6a',dark:'#14151c',flame:'#c06bff',beam:'#c58bff'}},
 
  // ---- new stock (original designs inspired by fan-favourite mech archetypes) ----
- {id:'ex07',name:'EX-07 BLADE SEVEN',th:'เบลดเซเว่น (นักดาบ)',price:9000,hp:6,speed:400,power:4,weapon:'saber',wpn:'ดาบบีมฟันรอบตัว + ปืนเล็ก',head:'v',wings:'gn',
+ {id:'ex07',frame:'slim',name:'EX-07 BLADE SEVEN',th:'เบลดเซเว่น (นักดาบ)',price:9000,hp:6,speed:400,power:4,weapon:'saber',wpn:'ดาบบีมฟันรอบตัว + ปืนเล็ก',head:'v',wings:'gn',
   colors:{main:'#f2f4fa',body:'#1e5bd8',trim:'#d8262f',fin:'#ffd21f',eye:'#5affb0',dark:'#3a4256',flame:'#7affb0',beam:'#7affb0'}},
- {id:'wz00',name:'WZ-00 ANGEL ZERO',th:'แองเจิลซีโร่ (ปีกขนนก)',price:11000,hp:6,speed:360,power:5,weapon:'buster',wpn:'บัสเตอร์ไรเฟิลคู่ ลำแสงยักษ์',head:'v',wings:'feather',pv:1.0,
+ {id:'wz00',frame:'std',name:'WZ-00 ANGEL ZERO',th:'แองเจิลซีโร่ (ปีกขนนก)',price:11000,hp:6,speed:360,power:5,weapon:'buster',wpn:'บัสเตอร์ไรเฟิลคู่ ลำแสงยักษ์',head:'v',wings:'feather',pv:1.0,
   colors:{main:'#f4f6fb',body:'#2a4fd0',trim:'#d8262f',fin:'#ffd21f',eye:'#3dff8b',dark:'#465066',flame:'#7ad7ff',beam:'#ffd36a'}},
- {id:'bb08',name:'BB-08 BARBARIC WOLF',th:'บาร์บาริกวูล์ฟ (สายถึก)',price:13000,hp:9,speed:300,power:4,weapon:'shotgun',wpn:'ลูกซองระยะประชิด',head:'v',wings:'rough',
+ {id:'bb08',frame:'heavy',name:'BB-08 BARBARIC WOLF',th:'บาร์บาริกวูล์ฟ (สายถึก)',price:13000,hp:9,speed:300,power:4,weapon:'shotgun',wpn:'ลูกซองระยะประชิด',head:'v',wings:'rough',
   colors:{main:'#e8e8ea',body:'#2b3a8a',trim:'#d8262f',fin:'#ffcf3a',eye:'#ff3a3a',dark:'#3d404a',flame:'#ffb06a',beam:'#ffd36a'}},
- {id:'ae12',name:'AE-12 AERIS',th:'แอริส (บิทโล่)',price:16000,hp:7,speed:360,power:4,weapon:'bits',wpn:'บิทโล่บินบล็อกกระสุน',head:'v',wings:'bitshield',
+ {id:'ae12',frame:'std',name:'AE-12 AERIS',th:'แอริส (บิทโล่)',price:16000,hp:7,speed:360,power:4,weapon:'bits',wpn:'บิทโล่บินบล็อกกระสุน',head:'v',wings:'bitshield',
   colors:{main:'#f5f6fa',body:'#2c62e0',trim:'#3b9bff',fin:'#ffd21f',eye:'#5ae0ff',dark:'#3a4256',flame:'#5ae0ff',beam:'#7ad7ff'}},
- {id:'fr10',name:'FR-10 LIBERTAS',th:'ลิเบอร์ทัส (ปีกเรนโบว์)',price:20000,hp:7,speed:380,power:5,weapon:'rainbow',wpn:'ฟูลเบิร์สต์ ล็อกหลายเป้า',head:'v',wings:'blades',pv:1.05,
+ {id:'fr10',frame:'slim',name:'FR-10 LIBERTAS',th:'ลิเบอร์ทัส (ปีกเรนโบว์)',price:20000,hp:7,speed:380,power:5,weapon:'rainbow',wpn:'ฟูลเบิร์สต์ ล็อกหลายเป้า',head:'v',wings:'blades',pv:1.05,
   colors:{main:'#f2f4fa',body:'#1d3fa8',trim:'#c8202c',fin:'#ffd21f',eye:'#3dff8b',dark:'#3a4256',flame:'#7ad7ff',beam:'#ffffff'}},
- {id:'ux01',name:'UX-01 UNITY HORN',th:'ยูนิตี้ฮอร์น (เขาเดียว)',price:25000,hp:7,speed:370,power:5,weapon:'magnum',wpn:'แม็กนั่มไรเฟิลทะลวงหนัก',head:'unihorn',wings:'psycho',glow:true,
+ {id:'ux01',frame:'knight',name:'UX-01 UNITY HORN',th:'ยูนิตี้ฮอร์น (เขาเดียว)',price:25000,hp:7,speed:370,power:5,weapon:'magnum',wpn:'แม็กนั่มไรเฟิลทะลวงหนัก',head:'unihorn',wings:'psycho',glow:true,
   colors:{main:'#f7f7f9',body:'#e3e6ee',trim:'#ff2a3a',fin:'#f7f7f9',eye:'#ff4a4a',dark:'#4a4f5c',flame:'#ff7a8a',beam:'#ff6a8a'}},
- {id:'qa01',name:'QA-01 LUNAR WHITE',th:'ลูนาร์ไวท์ (ปีกผีเสื้อแสง)',price:32000,hp:8,speed:360,power:5,weapon:'butterfly',wpn:'ปีกแสงจันทร์ กวาดรอบตัว',head:'moon',wings:'butterfly',pv:1.0,
+ {id:'qa01',frame:'knight',name:'QA-01 LUNAR WHITE',th:'ลูนาร์ไวท์ (ปีกผีเสื้อแสง)',price:32000,hp:8,speed:360,power:5,weapon:'butterfly',wpn:'ปีกแสงจันทร์ กวาดรอบตัว',head:'moon',wings:'butterfly',pv:1.0,
   colors:{main:'#f6f2ea',body:'#e2dccd',trim:'#d8262f',fin:'#f6f2ea',eye:'#ffd76a',dark:'#5a5446',flame:'#ffe9a6',beam:'#fff0b0'}},
 ];
 MECHS.sort((a,b)=>a.price-b.price);
 const getMech=id=>MECHS.find(m=>m.id===id)||MECHS[0];
+
+/* ================== CUSTOM PARTS ================== */
+const SLOTS=[{id:'head',name:'หัว',icon:'🪖'},{id:'wings',name:'ปีก',icon:'🪽'},{id:'arm',name:'อาวุธ',icon:'🔫'},{id:'shield',name:'โล่',icon:'🛡'},{id:'paint',name:'สีเกราะ',icon:'🎨'},{id:'aura',name:'ออร่า',icon:'✨'}];
+const PAINTS={
+ titan:{main:'#8e97aa',body:'#2b2f3a',trim:'#ff7a1a',fin:'#ffb02a',dark:'#262a33'},
+ crimson:{main:'#e23a4a',body:'#7a0f1e',trim:'#ffd76a',fin:'#ffd76a',dark:'#3a1418',flame:'#ff8a3a'},
+ royal:{main:'#f3cf63',body:'#232030',trim:'#ffffff',fin:'#fff2c0',dark:'#6a4f17',flame:'#ffe27a'},
+ stealth:{main:'#2f3442',body:'#15171f',trim:'#3dff8b',fin:'#3dff8b',dark:'#0e1016',eye:'#3dff8b',flame:'#3dff8b'},
+ arctic:{main:'#eaf7ff',body:'#2a8ad6',trim:'#7ae6ff',fin:'#b4f0ff',dark:'#3a5a78',flame:'#9ae8ff'},
+ sakura:{main:'#fff2f6',body:'#ff7aa8',trim:'#d81b60',fin:'#ffd1e0',dark:'#6a3a4a',eye:'#ff4a9a',flame:'#ffa6c9'},
+ neon:{main:'#24203a',body:'#ff2fd0',trim:'#2ff6ff',fin:'#ffe14a',dark:'#100e1a',eye:'#2ff6ff',flame:'#ff2fd0'},
+};
+const PARTS=[
+ // head
+ {id:'hd_v',slot:'head',v:'v',name:'V-FIN ACE',th:'เสาอากาศรูปตัว V',price:800,st:{sp:.05}},
+ {id:'hd_horn',slot:'head',v:'horn',name:'SPARTAN HORN',th:'เขาเดี่ยวนักรบ',price:900,st:{dmg:.04}},
+ {id:'hd_mono',slot:'head',v:'mono',name:'MONO-EYE',th:'ตาเดี่ยวสแกนเป้า',price:1200,st:{dmg:.05}},
+ {id:'hd_blade',slot:'head',v:'blade',name:'RAZOR CREST',th:'ครีบใบมีดคู่',price:1800,st:{spd:.04,dmg:.04}},
+ {id:'hd_crown',slot:'head',v:'crown',name:'EMPEROR CROWN',th:'มงกุฎจักรพรรดิ',price:3000,st:{hp:1,sp:.05}},
+ {id:'hd_samurai',slot:'head',v:'samurai',name:'SHOGUN KABUTO',th:'หมวกซามูไรเขาคู่',price:4000,st:{hp:1,dmg:.06}},
+ {id:'hd_ace',slot:'head',v:'ace',name:'COMMANDER ANTENNA',th:'เสาอากาศหัวหน้าหน่วย',price:5000,st:{sp:.12,cd:.06}},
+ {id:'hd_unihorn',slot:'head',v:'unihorn',name:'UNITY HORN',th:'เขาเดียวเรืองแสง',price:7000,st:{dmg:.1}},
+ {id:'hd_moon',slot:'head',v:'moon',name:'CRESCENT MOON',th:'พระจันทร์เสี้ยว',price:8000,st:{hp:1,sp:.1}},
+ // wings / backpack
+ {id:'wg_fins',slot:'wings',v:'fins',name:'STANDARD FIN',th:'ครีบแบ็คแพ็คมาตรฐาน',price:600,st:{spd:.03}},
+ {id:'wg_booster',slot:'wings',v:'booster',name:'SPEED BOOSTER',th:'บูสเตอร์ความเร็วสูง',price:1500,st:{spd:.1}},
+ {id:'wg_binder',slot:'wings',v:'binder',name:'WING BINDER',th:'ปีกไบน์เดอร์เกราะ',price:2000,st:{spd:.05,hp:1}},
+ {id:'wg_bat',slot:'wings',v:'bat',name:'NIGHT BAT',th:'ปีกค้างคาวรัตติกาล',price:3500,st:{spd:.08,dmg:.04}},
+ {id:'wg_rough',slot:'wings',v:'rough',name:'BARBARIAN MACE',th:'กระบองยักษ์สะพายหลัง',price:4000,st:{hp:2,spd:-.04}},
+ {id:'wg_spike',slot:'wings',v:'spike',name:'SERAPH SPIKE',th:'ปีกหนามเซราฟ',price:5000,st:{spd:.06,dmg:.06}},
+ {id:'wg_gn',slot:'wings',v:'gn',name:'PARTICLE DRIVE',th:'เครื่องยนต์อนุภาคสีเขียว',price:6000,st:{rate:.08,cd:.08}},
+ {id:'wg_halo',slot:'wings',v:'halo',name:'GOLD HALO',th:'วงแหวนทองคำ',price:7000,st:{hp:1,sp:.12}},
+ {id:'wg_feather',slot:'wings',v:'feather',name:'ANGEL FEATHER',th:'ปีกขนนกเทวดา',price:9000,st:{spd:.08,sp:.1}},
+ {id:'wg_bitshield',slot:'wings',v:'bitshield',name:'SHIELD BITS',th:'บิทโล่ลอยรอบตัว',price:9000,st:{hp:2}},
+ {id:'wg_psycho',slot:'wings',v:'psycho',name:'PSYCHO FRAME',th:'โครงเรืองแสงพลังจิต',price:10000,st:{dmg:.1}},
+ {id:'wg_blades',slot:'wings',v:'blades',name:'RAINBOW BLADES',th:'ปีกดาบเรนโบว์',price:11000,st:{rate:.1,spd:.06}},
+ {id:'wg_dragoon',slot:'wings',v:'dragoon',name:'DRAGOON PODS',th:'พ็อดอาวุธรูปพัด',price:13000,st:{dmg:.08,cd:.1}},
+ {id:'wg_butterfly',slot:'wings',v:'butterfly',name:'MOONLIGHT BUTTERFLY',th:'ปีกผีเสื้อแสงจันทร์',price:16000,st:{spd:.05,sp:.15,cd:.12}},
+ // arm weapon
+ {id:'ar_long',slot:'arm',v:'long',name:'LONG BEAM RIFLE',th:'ไรเฟิลซุ่มยิงลำกล้องยาว',price:2500,st:{dmg:.12}},
+ {id:'ar_gatling',slot:'arm',v:'gatling',name:'BEAM GATLING',th:'แกตลิงหมุน 3 ลำกล้อง',price:3500,st:{rate:.15}},
+ {id:'ar_saber',slot:'arm',v:'saber',name:'BEAM SABER',th:'ดาบบีมเรืองแสง',price:4500,st:{dmg:.08,sp:.15}},
+ {id:'ar_bazooka',slot:'arm',v:'bazooka',name:'HYPER BAZOOKA',th:'บาซูก้ายิงจรวดระเบิด',price:5000,st:{sub:'rocket'}},
+ {id:'ar_buster',slot:'arm',v:'buster',name:'TWIN BUSTER',th:'บัสเตอร์ไรเฟิลลำกล้องคู่',price:9000,st:{dmg:.22}},
+ {id:'ar_cannon',slot:'arm',v:'cannon',name:'SHOULDER CANNON',th:'ปืนใหญ่คู่ติดไหล่',price:12000,st:{sub:'cannon'}},
+ // shield
+ {id:'sh_none',slot:'shield',v:'none',name:'NO SHIELD',th:'ถอดโล่ เบาตัว',price:300,st:{spd:.12,hp:-1}},
+ {id:'sh_round',slot:'shield',v:'round',name:'ROUND SHIELD',th:'โล่กลมคลาสสิก',price:1000,st:{hp:1}},
+ {id:'sh_spike',slot:'shield',v:'spike',name:'SPIKE SHIELD',th:'โล่หนามจู่โจม',price:5000,st:{hp:1,dmg:.06}},
+ {id:'sh_tower',slot:'shield',v:'tower',name:'TOWER SHIELD',th:'โล่ใหญ่ป้อมปราการ',price:4000,st:{hp:2,spd:-.04}},
+ {id:'sh_beam',slot:'shield',v:'beam',name:'BEAM SHIELD',th:'โล่พลังงานหกเหลี่ยม',price:6500,st:{hp:1,cd:.08}},
+ // paint
+ {id:'pt_titan',slot:'paint',v:'titan',name:'TITANIUM',th:'สีเหล็กกล้า ขอบส้ม',price:1500},
+ {id:'pt_arctic',slot:'paint',v:'arctic',name:'ARCTIC BLUE',th:'ขาวฟ้าน้ำแข็ง',price:1500},
+ {id:'pt_sakura',slot:'paint',v:'sakura',name:'SAKURA',th:'ขาวชมพูซากุระ',price:2000},
+ {id:'pt_crimson',slot:'paint',v:'crimson',name:'CRIMSON ACE',th:'สีแดงเอซ เร็วกว่าเดิม',price:4000,st:{spd:.08}},
+ {id:'pt_royal',slot:'paint',v:'royal',name:'ROYAL GOLD',th:'ทองคำราชวงศ์',price:4500,st:{hp:1}},
+ {id:'pt_stealth',slot:'paint',v:'stealth',name:'SHADOW OPS',th:'ดำพรางเขียวเรือง',price:4500,st:{dmg:.04}},
+ {id:'pt_neon',slot:'paint',v:'neon',name:'CYBER NEON',th:'ไซเบอร์นีออนเรืองแสง',price:6000,glow:true,st:{rate:.05}},
+ // aura
+ {id:'au_flame',slot:'aura',v:'flame',name:'BURNING AURA',th:'เปลวไฟลุกท่วมตัว',price:4000,st:{dmg:.05}},
+ {id:'au_spark',slot:'aura',v:'spark',name:'THUNDER AURA',th:'สายฟ้าแลบรอบตัว',price:5000,st:{rate:.06}},
+ {id:'au_trans',slot:'aura',v:'trans',name:'CRIMSON TRANS',th:'โหมดแดงเดือด + เงาติดตาม',price:9000,st:{spd:.08,rate:.08}},
+ {id:'au_galaxy',slot:'aura',v:'galaxy',name:'GALAXY AURA',th:'ดวงดาวโคจรรอบตัว',price:12000,st:{sp:.2}},
+];
+const partById=id=>PARTS.find(p=>p.id===id);
+const loadoutOf=mid=>(save.load&&save.load[mid])||{};
+const STN={hp:'เกราะ',spd:'ความเร็ว',dmg:'พลังยิง',rate:'ยิงเร็ว',sp:'ชาร์จเบิร์สต์',cd:'คูลดาวน์สกิล'};
+function bonusTxt(p){const a=[];const st=p.st||{};
+ for(const k in STN){const v=st[k];if(!v)continue;a.push(STN[k]+' '+(k==='hp'?(v>0?'+':'')+v:k==='cd'?'-'+Math.round(v*100)+'%':(v>0?'+':'')+Math.round(v*100)+'%'));}
+ if(st.sub)a.push(st.sub==='rocket'?'ยิงจรวดอัตโนมัติ':'ปืนใหญ่ไหล่ยิงอัตโนมัติ');
+ return a.join(' · ')||'เปลี่ยนรูปลักษณ์';}
+function defArm(b){return {buster:'buster',rapid:'gatling',saber:'saber',magnum:'long',laser:'long'}[b.weapon]||'rifle';}
+function buildMech(id,lo){
+ const b=getMech(id);lo=lo||loadoutOf(id);
+ const m=Object.assign({},b,{colors:Object.assign({},b.colors),arm:defArm(b),shield:'std',aura:null,frame:b.frame||'std',sub:null,base:b});
+ const st={hp:0,spd:0,dmg:0,rate:0,sp:0,cd:0};let n=0;
+ for(const sl of SLOTS){const q=partById(lo[sl.id]);if(!q||q.slot!==sl.id)continue;n++;
+  if(sl.id==='paint'){Object.assign(m.colors,PAINTS[q.v]);if(q.glow)m.glow=true;}else m[sl.id]=q.v;
+  const qs=q.st||{};for(const k in st)if(qs[k])st[k]+=qs[k];if(qs.sub)m.sub=qs.sub;}
+ m.hp=Math.max(2,b.hp+st.hp);m.speed=Math.round(b.speed*(1+st.spd));m.dmgMul=1+st.dmg;m.rateMul=1/(1+st.rate);m.spMul=1+st.sp;m.cdMul=Math.max(.5,1-st.cd);m.nParts=n;
+ return m;
+}
 
 /* ================== DRAW HELPERS ================== */
 function poly(c,p,fill,stroke=true){c.beginPath();c.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)c.lineTo(p[i][0],p[i][1]);c.closePath();c.fillStyle=fill;c.fill();if(stroke)c.stroke();}
@@ -403,6 +522,14 @@ function drawWings(c,m,t){
    c.restore();}
   c.restore();
   mpoly(c,[[-8,-19],[-16,-24],[-18,-6],[-10,-4]],k.body);break;}
+ case 'dragoon':
+  for(let s2=-1;s2<=1;s2+=2){c.save();c.scale(s2,1);
+   for(let i=3;i>=0;i--){const a=-0.28-i*0.33+Math.sin(t*1.6+i)*0.03,L=30+i*3;c.save();c.translate(-10,-14);c.rotate(a);
+    poly(c,[[-3.6,0],[3.6,0],[2.6,-L],[0,-L-7],[-2.6,-L]],k.main);poly(c,[[-2.6,-L],[0,-L-7],[2.6,-L],[0,-L+3]],k.trim);
+    poly(c,[[-1.2,-5],[1.2,-5],[1,-L+4],[-1,-L+4]],k.body,false);
+    c.globalCompositeOperation='lighter';glowDot(c,0,4,4,k.flame);c.globalCompositeOperation='source-over';c.restore();}
+   c.restore();}
+  break;
  case 'bat':
   mpoly(c,[[-12,-18],[-30,-36],[-46,-30],[-40,-20],[-50,-10],[-40,-4],[-44,10],[-30,0],[-16,-4]],k.dark);
   mpoly(c,[[-30,-36],[-46,-30],[-40,-26]],k.body);
@@ -427,6 +554,16 @@ function drawHead(c,m,t){
   c.save();c.globalCompositeOperation='lighter';c.strokeStyle=k.trim;c.lineWidth=1.3;c.beginPath();c.moveTo(0,-30);c.lineTo(0,-49);c.stroke();c.restore();
  }else if(m.head==='moon'){
   c.beginPath();c.arc(0,-22,15,Math.PI*1.1,Math.PI*1.9);c.arc(0,-19,12,Math.PI*1.86,Math.PI*1.14,true);c.closePath();c.fillStyle=k.main;c.fill();c.stroke();
+ }else if(m.head==='samurai'){
+  mpoly(c,[[-1,-29],[-9,-32],[-19,-45],[-22,-45],[-17,-39],[-8,-29.5]],k.fin);
+  mpoly(c,[[-19,-45],[-22,-45],[-21,-42.5]],k.trim);
+  poly(c,[[-2.5,-30],[2.5,-30],[1.5,-36],[0,-38],[-1.5,-36]],k.trim);
+  mpoly(c,[[-6.5,-27],[-11,-26],[-11.5,-19],[-7.5,-19.5]],k.dark);
+ }else if(m.head==='ace'){
+  mpoly(c,[[-1,-28],[-21,-45],[-19,-46.5],[-2,-30.5]],k.fin);
+  mpoly(c,[[-1,-27.5],[-11,-33],[-10,-34.3],[-1,-29.3]],k.trim);
+  poly(c,[[-2,-30],[2,-30],[0,-37]],k.fin);
+  mpoly(c,[[-6.8,-25],[-10,-27],[-9,-21],[-7,-21]],k.main);
  }else if(m.head==='mono'){
   mpoly(c,[[-2,-28],[-12,-44],[-9,-44],[0,-30]],k.main);
   mpoly(c,[[-9,-44],[-12,-44],[-10,-40]],k.trim);
@@ -442,25 +579,90 @@ function drawHead(c,m,t){
  poly(c,[[-1.6,-19.5],[1.6,-19.5],[1,-17.3],[-1,-17.3]],k.trim);
  poly(c,[[-1.8,-30.5],[1.8,-30.5],[1.8,-27],[-1.8,-27]],k.trim);
 }
-function drawMech(c,m,t,thr=1){
- const k=m.colors;
- c.save();c.lineJoin='round';c.lineWidth=1;c.strokeStyle='rgba(10,15,30,.85)';
- c.globalCompositeOperation='lighter';
- const fl=9+Math.sin(t*50)*3+thr*8;
- flame(c,-7.5,24,4,fl,k.flame);flame(c,7.5,24,4,fl,k.flame);
- flame(c,-13,-3,3.5,fl*.8,k.flame);flame(c,13,-3,3.5,fl*.8,k.flame);
- c.globalCompositeOperation='source-over';
+function frameScale(m){return {heavy:[1.2,1.15],slim:[.88,.92],knight:[1.04,1.08]}[m.frame]||[1,1];}
+function drawCannons(c,m){const k=m.colors;
+ mpoly(c,[[-12.5,-19],[-19,-19],[-19.5,-52],[-12,-52]],'#3b4250');
+ mpoly(c,[[-11.5,-52],[-20,-52],[-20,-47.5],[-11.5,-47.5]],k.trim);
+ mpoly(c,[[-11.5,-31],[-20,-31],[-20,-25],[-11.5,-25]],k.body);}
+function drawShield(c,m,t,sx){const k=m.colors;c.save();c.translate(-(sx-1)*22,0);
+ switch(m.shield){
+ case 'none':break;
+ case 'round':
+  c.beginPath();c.arc(-26,1,11.5,0,TAU);c.fillStyle=k.trim;c.fill();c.stroke();
+  c.beginPath();c.arc(-26,1,8.3,0,TAU);c.fillStyle=k.main;c.fill();c.stroke();
+  poly(c,[[-26,-5],[-23,1],[-26,7],[-29,1]],k.fin);break;
+ case 'tower':
+  poly(c,[[-35,-18],[-19,-20],[-18,16],[-26.5,27],[-36,16]],k.trim);
+  poly(c,[[-32,-15],[-21.5,-16.5],[-21,13],[-26.5,21],[-33,13]],k.main);
+  poly(c,[[-27.5,-10],[-25.5,-10],[-25.5,12],[-27.5,12]],k.fin,false);poly(c,[[-31,-2],[-22,-2],[-22,0],[-31,0]],k.fin,false);break;
+ case 'spike':
+  poly(c,[[-31,-9],[-38,-13],[-32,-4]],k.fin);poly(c,[[-31,2],[-39,3],[-31,8]],k.fin);poly(c,[[-25,19],[-28,27],[-22.5,20]],k.fin);
+  poly(c,[[-31,-9],[-20,-11],[-19,10],[-25,19],[-31,10]],k.dark);
+  poly(c,[[-28.5,-6],[-22.5,-7.5],[-22,7],[-25,13],[-28.5,6]],k.trim);
+  poly(c,[[-26.5,-3],[-24,-3],[-24,6],[-26.5,6]],k.dark,false);break;
+ case 'beam':{
+  poly(c,[[-23,-5],[-19,-5],[-19,5],[-23,5]],k.dark);
+  c.save();c.globalCompositeOperation='lighter';c.beginPath();
+  for(let i=0;i<6;i++){const a=i*TAU/6,r=13+Math.sin(t*6)*0.6;c.lineTo(-30+Math.cos(a)*r,Math.sin(a)*r*1.15);}c.closePath();
+  c.globalAlpha=.3;c.fillStyle=k.flame;c.fill();c.globalAlpha=.9;c.strokeStyle=k.flame;c.lineWidth=1.3;c.stroke();
+  c.globalAlpha=.35;c.lineWidth=.6;c.beginPath();c.moveTo(-43,0);c.lineTo(-17,0);c.moveTo(-36.5,-13);c.lineTo(-23.5,13);c.moveTo(-36.5,13);c.lineTo(-23.5,-13);c.stroke();
+  c.restore();break;}
+ default:
+  poly(c,[[-31,-9],[-20,-11],[-19,10],[-25,19],[-31,10]],k.trim);
+  poly(c,[[-28,-6],[-22.5,-7],[-22,7],[-25,12],[-28,6]],k.main);
+  poly(c,[[-26,-2],[-24,-2],[-24,6],[-26,6]],k.fin,false);
+ }
+ c.restore();}
+function drawArm(c,m,t,sx){const k=m.colors;c.save();c.translate((sx-1)*18,0);
+ switch(m.arm){
+ case 'long':
+  poly(c,[[16.6,-54],[19,-54],[19,5],[16.6,5]],'#3b4250');poly(c,[[14.5,-8],[21.5,-8],[21.5,3],[14.5,3]],'#2b303c');
+  poly(c,[[19,-25],[23.5,-25],[23.5,-15],[19,-15]],'#2b303c');poly(c,[[16,-54],[19.6,-54],[19.6,-50],[16,-50]],k.trim,false);
+  c.save();c.globalCompositeOperation='lighter';glowDot(c,21.2,-25,2.6,k.eye);c.restore();break;
+ case 'gatling':
+  for(let i=0;i<3;i++)poly(c,[[14.4+i*2.6,-47],[16.4+i*2.6,-47],[16.4+i*2.6,-30],[14.4+i*2.6,-30]],i===Math.floor(t*20)%3?'#7a8394':'#4a5262');
+  poly(c,[[13.5,-31],[22.5,-31],[22.5,4],[13.5,4]],'#2b303c');poly(c,[[13.5,-31],[22.5,-31],[22.5,-27.5],[13.5,-27.5]],k.trim,false);
+  c.beginPath();c.arc(24.5,-8,5,0,TAU);c.fillStyle='#3b4250';c.fill();c.stroke();break;
+ case 'bazooka':
+  poly(c,[[13,-46],[22.5,-46],[22.5,12],[13,12]],'#56604a');poly(c,[[12,-49],[23.5,-49],[23.5,-43],[12,-43]],'#2b303c');
+  poly(c,[[12,8],[23.5,8],[23.5,14],[12,14]],'#2b303c');poly(c,[[13,-22],[22.5,-22],[22.5,-18.5],[13,-18.5]],k.trim,false);
+  poly(c,[[22.5,-30],[26,-30],[26,-22],[22.5,-22]],'#2b303c');poly(c,[[15,0],[19,0],[19,6],[15,6]],'#2b303c');break;
+ case 'saber':{
+  poly(c,[[16.5,-8],[19.5,-8],[19.5,5],[16.5,5]],'#9aa3b5');poly(c,[[16,-9],[20,-9],[20,-6.5],[16,-6.5]],k.trim);
+  const L=40+Math.sin(t*30)*1.5;c.save();c.globalCompositeOperation='lighter';
+  poly(c,[[15.6,-9],[20.4,-9],[19.8,-9-L],[18,-13-L],[16.2,-9-L]],k.beam,false);
+  poly(c,[[17.2,-9],[18.8,-9],[18.6,-9-L],[18,-11-L],[17.4,-9-L]],'#ffffff',false);
+  glowDot(c,18,-9,6,k.beam);c.restore();break;}
+ case 'buster':
+  poly(c,[[12.8,-50],[17.6,-50],[17.6,6],[12.8,6]],'#3b4250');poly(c,[[18.4,-46],[23.2,-46],[23.2,6],[18.4,6]],'#3b4250');
+  poly(c,[[11.5,-16],[24.5,-16],[24.5,4],[11.5,4]],k.main);poly(c,[[11.5,-16],[24.5,-16],[24.5,-12],[11.5,-12]],k.trim);
+  c.save();c.globalCompositeOperation='lighter';glowDot(c,15.2,-50,3.5,k.beam);glowDot(c,20.8,-46,3.5,k.beam);c.restore();break;
+ default:
+  poly(c,[[16,-36],[19.5,-36],[19.5,5],[16,5]],'#3b4250');
+  poly(c,[[14.5,-8],[21.5,-8],[21.5,2],[14.5,2]],'#2b303c');
+  poly(c,[[15.5,-30],[20.5,-30],[20.5,-27],[15.5,-27]],k.trim,false);
+ }
+ c.restore();}
+function drawMechBody(c,m,t){
+ const k=m.colors,[lx,sx]=frameScale(m);
+ c.lineJoin='round';c.lineWidth=1;c.strokeStyle='rgba(10,15,30,.85)';
  drawWings(c,m,t);
+ if(m.arm==='cannon')drawCannons(c,m);
  mpoly(c,[[-8,-19],[-15,-21],[-16,-2],[-10,-2]],k.dark);
  // legs
+ c.save();c.scale(lx,1);
  mpoly(c,[[-3,4],[-11,4],[-13.5,12],[-12,21],[-4,21],[-3,12]],k.main);
  mpoly(c,[[-4,10.5],[-12.5,10.5],[-13,14],[-4,14.5]],k.body);
  mpoly(c,[[-5,16],[-11,16],[-11,18],[-5,18]],k.trim,false);
  mpoly(c,[[-3,20],[-13,20],[-14.5,25.5],[-3,25.5]],k.trim);
+ if(m.frame==='slim')mpoly(c,[[-12,10],[-17,8],[-12.5,14]],k.trim);
+ if(m.frame==='heavy'){mpoly(c,[[-12.5,5],[-16,7],[-16,17],[-12.5,18]],k.dark);mpoly(c,[[-14,8],[-16,8.5],[-16,11],[-14,11]],k.trim,false);}
+ c.restore();
  // waist
  poly(c,[[-9.5,-1],[9.5,-1],[10.5,5],[3,6],[0,9.5],[-3,6],[-10.5,5]],k.main);
  poly(c,[[-2.5,-1],[2.5,-1],[2.5,6],[0,8],[-2.5,6]],k.trim);
  poly(c,[[-7,-7],[7,-7],[8,-1],[-8,-1]],k.dark);
+ if(m.frame==='knight'){mpoly(c,[[-5.5,5],[-11,4],[-13.5,15],[-7,13.5]],k.main);mpoly(c,[[-11,4],[-13.5,15],[-12.2,15.3],[-10,5]],k.trim);}
  // chest
  poly(c,[[-12,-18],[12,-18],[10.5,-6],[0,-4],[-10.5,-6]],k.body);
  c.strokeStyle=k.trim;c.lineWidth=1.3;c.beginPath();c.moveTo(-11,-17);c.lineTo(-9.5,-7);c.lineTo(0,-5);c.lineTo(9.5,-7);c.lineTo(11,-17);c.stroke();
@@ -468,25 +670,67 @@ function drawMech(c,m,t,thr=1){
  mpoly(c,[[-3,-15],[-9,-15],[-8.5,-10],[-3,-10]],k.fin);
  c.beginPath();for(let i=0;i<3;i++){c.moveTo(-8.5,-13.8+i*1.5);c.lineTo(-3.5,-13.8+i*1.5);c.moveTo(8.5,-13.8+i*1.5);c.lineTo(3.5,-13.8+i*1.5);}c.stroke();
  poly(c,[[-6,-20],[6,-20],[7,-17],[-7,-17]],k.main);
- // shoulders
- mpoly(c,[[-11,-21],[-22.5,-20],[-25,-12],[-21.5,-7.5],[-12,-8.5]],k.main);
- mpoly(c,[[-14,-21],[-21.5,-20.5],[-22.5,-17],[-14,-17.5]],k.trim);
- // arms
+ c.save();c.globalCompositeOperation='lighter';glowDot(c,0,-11,3.2+Math.sin(t*4)*0.6,k.eye);c.restore();
+ // shoulders + arms
+ c.save();c.scale(sx,1);
  mpoly(c,[[-14,-8],[-21,-8],[-21.5,4],[-14,4]],k.main);
  mpoly(c,[[-14,-1],[-21.5,-1],[-21.5,4],[-14,4]],k.body);
  mpoly(c,[[-15,4],[-20.5,4],[-20,8.5],[-15.5,8.5]],k.dark);
- // shield left
- poly(c,[[-31,-9],[-20,-11],[-19,10],[-25,19],[-31,10]],k.trim);
- poly(c,[[-28,-6],[-22.5,-7],[-22,7],[-25,12],[-28,6]],k.main);
- poly(c,[[-26,-2],[-24,-2],[-24,6],[-26,6]],k.fin,false);
- // rifle right
- poly(c,[[16,-36],[19.5,-36],[19.5,5],[16,5]],'#3b4250');
- poly(c,[[14.5,-8],[21.5,-8],[21.5,2],[14.5,2]],'#2b303c');
- poly(c,[[15.5,-30],[20.5,-30],[20.5,-27],[15.5,-27]],k.trim,false);
+ mpoly(c,[[-11,-21],[-22.5,-20],[-25,-12],[-21.5,-7.5],[-12,-8.5]],k.main);
+ mpoly(c,[[-14,-21],[-21.5,-20.5],[-22.5,-17],[-14,-17.5]],k.trim);
+ if(m.frame==='heavy'){mpoly(c,[[-12,-24],[-26,-24],[-29,-15],[-25,-10],[-12,-12]],k.main);mpoly(c,[[-14,-24],[-25.5,-24],[-27,-20],[-14,-20]],k.trim);mpoly(c,[[-19,-17],[-26,-17],[-26,-14],[-19,-14]],k.dark,false);}
+ if(m.frame==='knight'){mpoly(c,[[-11,-22],[-26,-25],[-31,-14],[-27,-5],[-21,-8],[-13,-10]],k.main);mpoly(c,[[-26,-25],[-31,-14],[-29,-13],[-25,-21.5]],k.trim);mpoly(c,[[-19,-24],[-22,-33],[-24.5,-24.5]],k.fin);}
+ if(m.frame==='slim')mpoly(c,[[-19,-20.5],[-29,-29],[-24,-15]],k.fin);
+ c.restore();
+ drawShield(c,m,t,sx);
+ drawArm(c,m,t,sx);
  if(m.glow){c.save();c.globalCompositeOperation='lighter';c.strokeStyle=k.trim;c.globalAlpha=0.6+Math.sin(t*5)*0.3;c.lineWidth=1.6;c.beginPath();
   for(const l of [[-11,-16,-9,-7],[11,-16,9,-7],[-9,-6,0,-4],[9,-6,0,-4],[-7,5,-8,20],[7,5,8,20],[-17,-6,-18,3],[17,-6,18,3],[0,-4,0,7],[-20,-18,-14,-18],[20,-18,14,-18]]){c.moveTo(l[0],l[1]);c.lineTo(l[2],l[3]);}
   c.stroke();c.lineWidth=4.5;c.globalAlpha*=0.35;c.stroke();c.restore();}
  drawHead(c,m,t);
+}
+function drawAura(c,m,t,front){
+ const a=m.aura;if(!a)return;c.save();c.globalCompositeOperation='lighter';
+ if(a==='flame'&&!front){for(let i=0;i<9;i++){const x=(i-4)*8+Math.sin(t*7+i)*2,y=22-Math.abs(i-4)*7,len=-(22+Math.sin(t*13+i*1.7)*7+(4-Math.abs(i-4))*4);
+  c.globalAlpha=.75;flame(c,x,y,5,len,i%2?'#ff5a1a':'#ffb02a');}c.globalAlpha=.35;glowDot(c,0,-4,50,'#ff6a1a');}
+ if(a==='trans'&&!front){c.globalAlpha=.45+Math.sin(t*8)*.1;glowDot(c,0,-6,56,'#ff2a4a');}
+ if(a==='galaxy'){c.globalAlpha=.9;for(let i=0;i<12;i++){const an=t*1.4+i*TAU/12,z=Math.sin(an);if((z>0)!==!!front)continue;
+  glowDot(c,Math.cos(an)*44,-4+z*14,2.5+(i%3),['#c06bff','#5ae0ff','#ffffff'][i%3]);}
+  if(!front){c.globalAlpha=.25;glowDot(c,0,-4,52,'#7a4aff');}}
+ if(a==='spark'&&front){c.strokeStyle='#9af0ff';c.lineWidth=1.4;c.globalAlpha=.9;
+  for(let j=0;j<3;j++){if(Math.random()<.35)continue;let an=Math.random()*TAU,r=16;c.beginPath();c.moveTo(Math.cos(an)*r,Math.sin(an)*r-4);
+   for(let q=0;q<5;q++){r+=5;an+=(Math.random()-.5)*.8;c.lineTo(Math.cos(an)*r,Math.sin(an)*r-4);}c.stroke();}
+  c.globalAlpha=.3;glowDot(c,0,-4,40,'#5ad8ff');}
+ c.restore();
+}
+const mechBufs={};
+function getBuf(sz){let b=mechBufs[sz];if(!b){const ks=Object.keys(mechBufs);if(ks.length>5)delete mechBufs[ks[0]];b=document.createElement('canvas');b.width=b.height=sz;mechBufs[sz]=b;}return b;}
+function drawMech(c,m,t,thr=1){
+ const k=m.colors;
+ c.save();
+ drawAura(c,m,t,false);
+ c.globalCompositeOperation='lighter';
+ const fl=9+Math.sin(t*50)*3+thr*8;
+ flame(c,-7.5,24,4,fl,k.flame);flame(c,7.5,24,4,fl,k.flame);
+ flame(c,-13,-3,3.5,fl*.8,k.flame);flame(c,13,-3,3.5,fl*.8,k.flame);
+ c.globalCompositeOperation='source-over';
+ // body is painted into an offscreen buffer so it can be lit and outlined as one piece
+ const tr=c.getTransform(),px=Math.max(0.5,Math.hypot(tr.a,tr.b)),E=92;
+ const sz=Math.min(1024,Math.ceil(E*2*px/16)*16),buf=getBuf(sz),g=buf.getContext('2d'),u=sz/(E*2);
+ g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,sz,sz);
+ g.setTransform(u,0,0,u,E*u,E*u);
+ drawMechBody(g,m,t);
+ g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-atop';
+ if(m.aura==='trans'){g.fillStyle=`rgba(255,30,70,${0.28+Math.sin(t*8)*0.08})`;g.fillRect(0,0,sz,sz);}
+ const lg=g.createLinearGradient(sz*0.32,sz*0.22,sz*0.66,sz*0.78);
+ lg.addColorStop(0,'rgba(255,255,255,.30)');lg.addColorStop(.45,'rgba(255,255,255,0)');lg.addColorStop(1,'rgba(0,0,40,.42)');
+ g.fillStyle=lg;g.fillRect(0,0,sz,sz);
+ const sw=(t*0.5%3)/3;if(sw<0.4){const x0=sz*(sw/0.4*1.6-0.3);const sg=g.createLinearGradient(x0,0,x0+sz*0.25,sz*0.25);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.22)');sg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=sg;g.fillRect(0,0,sz,sz);}
+ g.globalCompositeOperation='source-over';
+ if(px<4.5){c.shadowColor='rgba(0,0,10,.9)';c.shadowBlur=Math.max(2,px*2.4);}
+ c.drawImage(buf,-E,-E,E*2,E*2);
+ c.shadowBlur=0;c.shadowColor='transparent';
+ drawAura(c,m,t,true);
  c.restore();
 }
 
@@ -816,8 +1060,8 @@ function toGame(cx,cy){const r=cv.getBoundingClientRect();return [(cx-r.left)/r.
 
 function startGame(){
  initAudio();
- const m=getMech(save.sel);
- P={x:W/2,y:H-130,r:6,hp:m.hp,maxHp:m.hp,power:1,fireT:0,inv:2.5,shield:0,sp:0,m,alive:true,mT:0,tilt:0,od:0,odCd:0,beam:0,beamCd:0,beamCharge:0,trail:[],muzzle:0};
+ const m=buildMech(save.sel);
+ P={x:W/2,y:H-130,r:6,hp:m.hp,maxHp:m.hp,power:1,fireT:0,inv:2.5,shield:0,sp:0,m,alive:true,mT:0,tilt:0,od:0,odCd:0,beam:0,beamCd:0,beamCharge:0,trail:[],muzzle:0,subT:1,odMax:16*m.cdMul,beamMax:22*m.cdMul};
  pb=[];eb=[];enemies=[];parts=[];items=[];texts=[];funnels=[];
  clearing=false;gameTimers=[];score=0;runCoins=0;kills=0;stage=1;stageTime=0;spawnT=1.5;boss=null;bossWarn=0;shake=0;combo=0;comboT=0;flash=0;deadT=0;gameT=0;
  warp=0;cutin=null;burstFx=[];bgTheme=null;
@@ -827,7 +1071,7 @@ function startGame(){
 }
 
 /* ---------- player weapons ---------- */
-function shoot(x,y,a,spd,dmg,o={}){if(P.od>0)dmg*=1.35;pb.push(Object.assign({x,y,vx:Math.sin(a)*spd,vy:-Math.cos(a)*spd,dmg,r:5,kind:'beam',col:P.m.colors.beam,life:2},o));}
+function shoot(x,y,a,spd,dmg,o={}){dmg*=P.m.dmgMul||1;if(P.od>0)dmg*=1.35;pb.push(Object.assign({x,y,vx:Math.sin(a)*spd,vy:-Math.cos(a)*spd,dmg,r:5,kind:'beam',col:P.m.colors.beam,life:2},o));}
 function fireWeapon(){
  const m=P.m,pw=P.power,x=P.x,y=P.y-26;let rate=0.12;
  switch(m.weapon){
@@ -885,7 +1129,7 @@ function fireWeapon(){
   break;
  }
  if(m.weapon!=='homing'&&pw>=4){P.mT-=rate;if(P.mT<=0){P.mT=0.9;for(const s of[-1,1])pb.push({x:x+s*16,y:y+20,vx:s*200,vy:-200,dmg:2,r:5,kind:'missile',homing:true,col:'#ffb040',life:2.5});}}
- P.fireT+=rate*(P.od>0?0.5:1);P.muzzle=0.05;sfx('shot');
+ P.fireT+=rate*(P.od>0?0.5:1)*(P.m.rateMul||1);P.muzzle=0.05;sfx('shot');
 }
 function hitE(e,d){if(e.hp<=0)return;e.hp-=d;e.flash=.08;if(e.hp<=0)killEnemy(e);}
 function hitB(d){if(!boss)return;boss.hp-=d;boss.flash=.06;if(boss.hp<=0)killBoss();}
@@ -1070,7 +1314,7 @@ function killEnemy(e){
  const d=ET[e.type];
  combo++;comboT=1.6;
  const mul=Math.min(3,1+combo*0.05),pts=Math.round(d.score*mul*(1+(stage-1)*0.2));
- score+=pts;kills++;P.sp=Math.min(100,P.sp+(d.sp||(e.type==='heavy'?10:e.type==='zaku'?5:2)));
+ score+=pts;kills++;P.sp=Math.min(100,P.sp+(d.sp||(e.type==='heavy'?10:e.type==='zaku'?5:2))*(P.m.spMul||1));
  addText(e.x,e.y,'+'+pts,'#fff',13);
  explode(e.x,e.y,d.boom||(e.type==='heavy'?1.8:e.type==='zaku'?1.2:0.7));sfx('boom');
  if(d.ground)decals.push({x:e.x,y:e.y,r:e.r*1.6});
@@ -1113,15 +1357,18 @@ function burstExecute(){
 }
 function useOD(){
  if(!P||!P.alive||state!=='play'||P.odCd>0)return;
- P.od=6;P.odCd=16;sfx('od');addText(P.x,P.y-50,'OVERDRIVE!','#5ae0ff',20);
+ P.od=6;P.odCd=P.odMax;sfx('od');addText(P.x,P.y-50,'OVERDRIVE!','#5ae0ff',20);
  parts.push({x:P.x,y:P.y,vx:0,vy:0,life:.6,max:.6,size:120,col:'#5ae0ff',kind:'ring'});
 }
 function useBeam(){
  if(!P||!P.alive||state!=='play'||P.beamCd>0)return;
- P.beamCharge=0.5;P.beamCd=22;sfx('charge');
+ P.beamCharge=0.5;P.beamCd=P.beamMax;sfx('charge');
 }
 function skillsUpdate(dt){
  if(P.muzzle>0)P.muzzle-=dt;
+ if(P.m.sub&&P.alive){P.subT-=dt;if(P.subT<=0){
+  if(P.m.sub==='rocket'){P.subT=1.25;pb.push({x:P.x+18,y:P.y-46,vx:0,vy:-560,dmg:6*P.m.dmgMul,r:7,kind:'missile',col:'#ffb040',life:3});parts.push({x:P.x+18,y:P.y-30,vx:0,vy:60,life:.3,max:.3,size:5,col:'#bbb',kind:'smoke'});}
+  else{P.subT=0.9;for(const sx of[-16,16])shoot(P.x+sx,P.y-50,0,1150,2.4,{r:7});parts.push({x:P.x,y:P.y-50,vx:0,vy:0,life:.15,max:.15,size:40,col:P.m.colors.beam,kind:'flash'});}}}
  if(P.odCd>0)P.odCd-=dt;
  if(P.od>0){P.od-=dt;P.trailT=(P.trailT||0)-dt;if(P.trailT<=0){P.trailT=0.05;P.trail.unshift({x:P.x,y:P.y,t:P.tilt});if(P.trail.length>4)P.trail.length=4;}}
  else if(P.trail.length)P.trail.length=0;
@@ -1325,7 +1572,7 @@ function render(dt){
  if(shake>0){ctx.translate(rand(-shake,shake),rand(-shake,shake));}
  drawBG(dt,spd);
  if(state!=='play'&&state!=='pause'&&state!=='over'){
-  const m=getMech(save.sel),t=performance.now()/1000,th=curTheme();
+  const m=buildMech(save.sel),t=performance.now()/1000,th=curTheme();
   {const g=ctx.createRadialGradient(W/2,H*0.5,60,W/2,H*0.5,H*0.75);g.addColorStop(0,'rgba(2,4,14,.35)');g.addColorStop(1,'rgba(2,4,14,.75)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
   if(!th.space){ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(W/2+50,H*0.5+130,80,24,0,0,TAU);ctx.fill();}
   ctx.save();ctx.translate(W/2,H*0.5+Math.sin(t*1.5)*8);ctx.scale(3.4,3.4);drawMech(ctx,m,t,1);ctx.restore();
@@ -1366,8 +1613,10 @@ function render(dt){
   if(P.od>0){ctx.save();ctx.globalAlpha=0.22;for(const g2 of P.trail){ctx.save();ctx.translate(g2.x,g2.y+6);ctx.rotate(g2.t);ctx.scale(0.95,0.95);drawMech(ctx,P.m,gameT,1);ctx.restore();}ctx.restore();
    ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=0.35;glowDot(ctx,P.x,P.y-6,48+Math.sin(gameT*12)*6,'#5ae0ff');ctx.restore();}
   const thr=1+(warp>0?2.5:0)+(P.od>0?1:0);
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.22;glowDot(ctx,P.x,P.y-4,44,P.m.colors.flame);ctx.restore();
+  if(P.m.aura==='trans'&&P.od<=0){ctx.save();ctx.globalAlpha=.16;for(let i=1;i<=2;i++){ctx.save();ctx.translate(P.x,P.y+i*8);ctx.scale(1.05,1.05);drawMech(ctx,P.m,gameT,1);ctx.restore();}ctx.restore();}
   if(!(P.inv>0&&Math.floor(P.inv*15)%2===0&&P.inv<1.6)||P.inv<=0){
-   ctx.save();ctx.translate(P.x,P.y);ctx.rotate(P.tilt);ctx.scale(0.95,0.95);drawMech(ctx,P.m,gameT,thr);ctx.restore();}
+   ctx.save();ctx.translate(P.x,P.y);ctx.rotate(P.tilt);ctx.scale(1.05,1.05);drawMech(ctx,P.m,gameT,thr);ctx.restore();}
   if(P.muzzle>0){ctx.save();ctx.globalCompositeOperation='lighter';glowDot(ctx,P.x+17,P.y-35,8+Math.random()*5,P.m.colors.beam);ctx.restore();}
   if(P.shield>0){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(90,224,255,${0.5+Math.sin(gameT*10)*0.25})`;ctx.lineWidth=3;
    ctx.beginPath();ctx.arc(P.x,P.y-4,38,0,TAU);ctx.stroke();ctx.fillStyle='rgba(90,224,255,.08)';ctx.fill();ctx.restore();}
@@ -1468,8 +1717,8 @@ function setSk(id,p,ready,active,ult){const e=$(id);const v=Math.round(clamp(p,0
  const cls='sk'+(ult?' ult':'')+(active?' active':ready?' ready':' cool');if(e._c!==cls){e._c=cls;e.className=cls;}}
 function updSkills(){if(!P)return;
  setSk('skUlt',P.sp/100,P.sp>=100,!!cutin,true);
- setSk('skOd',P.od>0?P.od/6:1-P.odCd/16,P.odCd<=0,P.od>0);
- setSk('skBeam',(P.beam>0||P.beamCharge>0)?1:1-P.beamCd/22,P.beamCd<=0,P.beam>0||P.beamCharge>0);
+ setSk('skOd',P.od>0?P.od/6:1-P.odCd/P.odMax,P.odCd<=0,P.od>0);
+ setSk('skBeam',(P.beam>0||P.beamCharge>0)?1:1-P.beamCd/P.beamMax,P.beamCd<=0,P.beam>0||P.beamCharge>0);
 }
 
 /* ================== SCREENS ================== */
@@ -1510,12 +1759,65 @@ function renderMap(){
   d.appendChild(info);L.appendChild(d);});
 }
 function statBar(lbl,v){return `<div class="stat"><span>${lbl}</span><i><b style="width:${Math.round(v*100)}%"></b></i></div>`;}
+let hangarTab='mech',partSlot='head',tryOn=null,pvMech=null;
+function syncHangarTab(){$('tabMech').classList.toggle('on',hangarTab==='mech');$('tabParts').classList.toggle('on',hangarTab==='parts');
+ $('list').style.display=hangarTab==='mech'?'':'none';$('partsView').classList.toggle('show',hangarTab==='parts');if(hangarTab==='parts')buildParts();}
+function previewLo(){const lo=Object.assign({},loadoutOf(save.sel));if(tryOn){if(tryOn.id)lo[tryOn.slot]=tryOn.id;else delete lo[tryOn.slot];}return lo;}
+function srow(lbl,f,val,d,inv){const dd=d?`<u class="${(d>0)!==!!inv?'':'neg'}">${d>0?'+':''}${d}</u> `:'';return `<div class="srow"><span>${lbl}</span><i><b style="width:${Math.round(clamp(f,0,1)*100)}%"></b></i><em>${dd}${val}</em></div>`;}
+function updPreviewStats(){
+ const a=buildMech(save.sel),b=buildMech(save.sel,previewLo());pvMech=b;
+ const pc=v=>Math.round(v*100);
+ $('pvStats').innerHTML=srow('เกราะ',b.hp/11,b.hp,b.hp-a.hp)+srow('ความเร็ว',(b.speed-240)/220,b.speed,b.speed-a.speed)
+  +srow('พลังยิง',(b.dmgMul-0.9)/0.6,pc(b.dmgMul)+'%',pc(b.dmgMul)-pc(a.dmgMul))+srow('ยิงเร็ว',(1/b.rateMul-0.9)/0.5,pc(1/b.rateMul)+'%',pc(1/b.rateMul)-pc(1/a.rateMul))
+  +srow('ชาร์จเบิร์สต์',(b.spMul-0.9)/0.6,pc(b.spMul)+'%',pc(b.spMul)-pc(a.spMul))+srow('คูลดาวน์',(1.1-b.cdMul)/0.6,pc(b.cdMul)+'%',pc(b.cdMul)-pc(a.cdMul),true)
+  +(b.sub?`<div class="srow" style="color:#ffd75a">⚙ ${b.sub==='rocket'?'จรวดอัตโนมัติ':'ปืนใหญ่ไหล่อัตโนมัติ'}</div>`:'');
+}
+function equipPart(mid,slot,id){const lo=save.load[mid]=save.load[mid]||{};if(id)lo[slot]=id;else delete lo[slot];tryOn=null;persist();buildParts();}
+function buyPart(mid,p){if(save.coins<p.price||save.parts.includes(p.id))return;save.coins-=p.price;save.parts.push(p.id);sfx('buy');equipPart(mid,p.slot,p.id);
+ document.querySelectorAll('.coinTxt').forEach(e=>e.textContent=save.coins.toLocaleString());}
+function buildParts(){
+ const m=getMech(save.sel),lo=loadoutOf(m.id);$('pvName').textContent=m.name;
+ const SB=$('slotBar');SB.textContent='';
+ for(const sl of SLOTS){const b=el('button','slot'+(sl.id===partSlot?' on':'')+(lo[sl.id]?' eq':''));b.appendChild(el('span','',sl.icon));b.appendChild(el('small','',sl.name));
+  b.onclick=()=>{partSlot=sl.id;tryOn=null;sfx('click');$('partList').scrollTop=0;buildParts();};SB.appendChild(b);}
+ const L=$('partList'),keep=L.scrollTop;L.textContent='';
+ const list=[{id:'',slot:partSlot,name:'STOCK',th:'ชิ้นส่วนเดิมของหุ่น',price:0}].concat(PARTS.filter(q=>q.slot===partSlot));
+ for(const q of list){
+  const owned=!q.id||save.parts.includes(q.id),eq=(lo[partSlot]||'')===q.id,trying=!!tryOn&&tryOn.id===q.id;
+  const d=el('div','card pcard'+(eq?' sel':'')+(trying?' try':''));
+  const cvs=document.createElement('canvas');cvs.width=200;cvs.height=200;d.appendChild(cvs);
+  d.appendChild(el('div','nm',q.name));d.appendChild(el('div','th',q.th));d.appendChild(el('div','bn',q.id?bonusTxt(q):'ไม่มีโบนัส'));
+  const b=el('button','btn small '+(eq?'ghost':owned?'':'gold'));
+  if(eq){b.textContent='✔ ใส่อยู่';b.disabled=true;}
+  else if(owned){b.textContent='ใส่';b.onclick=e=>{e.stopPropagation();sfx('click');equipPart(m.id,partSlot,q.id);};}
+  else{b.textContent='ซื้อ 🪙 '+q.price.toLocaleString();b.disabled=save.coins<q.price;b.onclick=e=>{e.stopPropagation();buyPart(m.id,q);};}
+  d.appendChild(b);
+  d.onclick=()=>{tryOn=(eq||trying)?null:{slot:partSlot,id:q.id};sfx('click');buildParts();};
+  L.appendChild(d);
+  const lo2=Object.assign({},lo);if(q.id)lo2[partSlot]=q.id;else delete lo2[partSlot];
+  const c=cvs.getContext('2d');c.setTransform(2,0,0,2,0,0);
+  const rg=c.createRadialGradient(50,50,4,50,50,50);rg.addColorStop(0,'rgba(80,120,255,.3)');rg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=rg;c.fillRect(0,0,100,100);
+  const sc=(m.pv||1.45)*0.8;c.translate(50,55);c.scale(sc,sc);drawMech(c,buildMech(m.id,lo2),1.3,0.6);
+ }
+ L.scrollTop=keep;
+ updPreviewStats();
+}
+function drawPartsPreview(){
+ if(state!=='hangar'||hangarTab!=='parts'||!pvMech)return;
+ const cvs=$('pvCv'),c=cvs.getContext('2d'),t=performance.now()/1000;
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cvs.width,cvs.height);c.setTransform(2,0,0,2,0,0);
+ c.save();c.translate(80,128);c.scale(1,.32);c.strokeStyle='rgba(120,200,255,.55)';c.lineWidth=2;c.beginPath();c.arc(0,0,48,0,TAU);c.stroke();
+ c.setLineDash([6,8]);c.lineDashOffset=-t*30;c.strokeStyle='rgba(120,200,255,.35)';c.beginPath();c.arc(0,0,58,0,TAU);c.stroke();c.restore();
+ const sc=(pvMech.pv||1.45)*1.12;c.translate(80,78+Math.sin(t*1.6)*3);c.scale(sc,sc);drawMech(c,pvMech,t,1);
+}
 function buildHangar(){
+ syncHangarTab();
  const L=$('list');L.innerHTML='';
  MECHS.forEach(m=>{
   const owned=save.owned.includes(m.id),sel=save.sel===m.id;
   const d=document.createElement('div');d.className='card'+(sel?' sel':'');
-  d.innerHTML=`<canvas width="240" height="240"></canvas><div class="nm">${m.name}</div><div class="th">${m.th}</div><div class="wp">⚡ ${m.wpn}</div>
+  const bm=owned?buildMech(m.id):m;
+  d.innerHTML=`<canvas width="240" height="240"></canvas><div class="nm">${m.name}</div><div class="th">${m.th}</div><div class="wp">⚡ ${m.wpn}</div>${bm.nParts?`<div class="ptag">🔧 ใส่ชิ้นส่วน ${bm.nParts} ชิ้น</div>`:''}
    ${statBar('เกราะ',m.hp/9)}${statBar('ความเร็ว',(m.speed-250)/180)}${statBar('พลังยิง',m.power/5)}`;
   const b=document.createElement('button');b.className='btn small '+(sel?'ghost':owned?'':'gold');
   if(sel){b.textContent='✔ ใช้งานอยู่';b.disabled=true;b.style.filter='none';}
@@ -1526,7 +1828,7 @@ function buildHangar(){
   const c=d.querySelector('canvas').getContext('2d');c.setTransform(2,0,0,2,0,0);
   const rg=c.createRadialGradient(60,60,5,60,60,60);rg.addColorStop(0,'rgba(80,120,255,.35)');rg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=rg;c.fillRect(0,0,120,120);
   const sc=m.pv||1.45;c.translate(60,66+(sc<1.3?4:0));c.scale(sc,sc);
-  if(!owned)c.globalAlpha=.55;drawMech(c,m,1.3,0.6);
+  if(!owned)c.globalAlpha=.55;drawMech(c,owned?buildMech(m.id):m,1.3,0.6);
  });
 }
 
@@ -1562,6 +1864,8 @@ function resumeGame(){state='play';showScreen(null);last=performance.now();}
 const tap=(id,fn)=>$(id).addEventListener('click',e=>{e.stopPropagation();initAudio();fn();});
 tap('playBtn',startGame);
 tap('restartBtn',startGame);
+tap('tabMech',()=>{hangarTab='mech';sfx('click');buildHangar();});
+tap('tabParts',()=>{hangarTab='parts';tryOn=null;sfx('click');buildHangar();});
 tap('hangarBtn',()=>{sfx('click');state='hangar';buildHangar();showScreen('hangar');});
 tap('overHangarBtn',()=>{sfx('click');state='hangar';buildHangar();showScreen('hangar');});
 tap('backBtn',()=>{sfx('click');state='menu';showScreen('menu');});
@@ -1621,10 +1925,15 @@ function queueTask(key,fn){
 function queueWrite(path,getData){queueTask(path,()=>NET.db.doc(path).set(getData()));}
 const chk=r=>{if(r&&r.error)throw r.error;return r;};
 const nowIso=()=>new Date().toISOString();
+function partsPayload(){return{owned:save.parts.slice(0,120),load:JSON.parse(JSON.stringify(save.load))};}
+function mergeParts(d){if(!d||typeof d!=='object')return;
+ if(Array.isArray(d.owned))save.parts=[...new Set([...save.parts,...d.owned.filter(id=>partById(id))])];
+ if(d.load&&typeof d.load==='object')for(const mid in d.load){if(!MECHS.some(m=>m.id===mid)||save.load[mid])continue;const lo=d.load[mid],o={};
+  if(lo&&typeof lo==='object')for(const sl of SLOTS){const q=partById(lo[sl.id]);if(q&&q.slot===sl.id&&save.parts.includes(q.id))o[sl.id]=q.id;}save.load[mid]=o;}}
 function pushCloud(){
  if(NET.mode!=='online')return;
- if(NET.backend==='sb'){queueTask('save',()=>NET.sb.from('saves').upsert({user_id:NET.uid,coins:save.coins|0,owned:save.owned.slice(),sel:save.sel,best:save.best|0,servers:prof().servers.slice(0,20),cur:prof().cur,updated_at:nowIso()}).then(chk));return;}
- queueWrite('data/users/'+NET.uid+'/save',()=>({coins:save.coins|0,owned:save.owned.slice(),sel:save.sel,best:save.best|0,t:Date.now()}));
+ if(NET.backend==='sb'){queueTask('save',()=>NET.sb.from('saves').upsert({user_id:NET.uid,coins:save.coins|0,owned:save.owned.slice(),sel:save.sel,best:save.best|0,servers:prof().servers.slice(0,20),cur:prof().cur,parts:partsPayload(),updated_at:nowIso()}).then(chk));return;}
+ queueWrite('data/users/'+NET.uid+'/save',()=>({coins:save.coins|0,owned:save.owned.slice(),sel:save.sel,best:save.best|0,parts:partsPayload(),t:Date.now()}));
 }
 function profilePayload(){const p=prof();return{uid:NET.uid,callsign:p.callsign,servers:p.servers.slice(0,20),cur:p.cur,best:Object.assign({},p.best),stage:Object.assign({},p.stage),mech:p.mech,t:Date.now()};}
 function saveProfile(){
@@ -1673,6 +1982,7 @@ async function sbAfterLogin(u){
   if(sv.data){const d=sv.data;save.coins=Math.max(save.coins,num(d.coins));save.best=Math.max(save.best,num(d.best));
    if(Array.isArray(d.owned))save.owned=[...new Set([...save.owned,...d.owned.filter(id=>MECHS.some(m=>m.id===id))])];
    if(d.sel&&save.owned.includes(d.sel))save.sel=d.sel;
+   mergeParts(d.parts);
    if(Array.isArray(d.servers))p.servers=[...new Set([...p.servers,...d.servers.map(String)])].slice(0,20);
    if(d.cur)p.cur=String(d.cur);}
   p.callsign=pf.data?cleanName(pf.data.callsign):'';
@@ -1696,7 +2006,7 @@ async function sbRefresh(){
 }
 function resetLocal(){
  const muted=save.muted;
- save={coins:0,owned:['ax01'],sel:'ax01',best:0,muted,profile:{callsign:'',servers:['s1'],cur:'s1',best:{},stage:{},mech:'ax01'},localBoard:[]};
+ save={coins:0,owned:['ax01'],sel:'ax01',best:0,muted,parts:[],load:{},profile:{callsign:'',servers:['s1'],cur:'s1',best:{},stage:{},mech:'ax01'},localBoard:[]};
 }
 async function sbAuth(kind){
  if(!NET.sb){$('authErr').textContent='ยังเชื่อมต่อเซิร์ฟเวอร์ไม่ได้';return;}
@@ -1734,7 +2044,7 @@ async function netInit(){
   const cs=await db.doc('data/users/'+NET.uid+'/save').get();
   if(cs.exists){const d=cs.data()||{};save.coins=Math.max(save.coins,num(d.coins));save.best=Math.max(save.best,num(d.best));
    if(Array.isArray(d.owned))save.owned=[...new Set([...save.owned,...d.owned.filter(id=>MECHS.some(m=>m.id===id))])];
-   if(d.sel&&save.owned.includes(d.sel))save.sel=d.sel;}
+   if(d.sel&&save.owned.includes(d.sel))save.sel=d.sel;mergeParts(d.parts);}
   const ps=await db.doc('players/'+NET.uid).get();
   if(ps.exists){const d=ps.data()||{},p=prof();
    if(!p.callsign&&d.callsign)p.callsign=cleanName(d.callsign);
@@ -1865,6 +2175,7 @@ function loop(now){
  if(state==='play')update(dt);
  if(state==='pause'||state==='over')dt=state==='over'?dt*0.3:0;
  render(dt);
+ drawPartsPreview();
  requestAnimationFrame(loop);
 }
 addEventListener('resize',resize);
