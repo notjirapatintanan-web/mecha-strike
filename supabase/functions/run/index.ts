@@ -1,4 +1,5 @@
 // MECHA STRIKE — "run" Edge Function (anti-cheat for rankings)
+// Rankings are per server and per difficulty (diff 0 Easy, 1 Normal, 2 Hard, 3 Nightmare).
 // start:  creates a run ticket on the server and returns its id.
 // submit: checks the finished run against the ticket (real elapsed time, score/stage/damage limits)
 //         and only then writes the ranking tables (scores / world_boss), which players can no longer write directly.
@@ -47,11 +48,12 @@ Deno.serve(async (req) => {
   if (body.action === "start") {
     const mode = body.mode === "wb" ? "wb" : body.mode === "coop" ? "coop" : "normal";
     const server = typeof body.server === "string" && SRV.test(body.server) ? body.server : "s1";
+    const diff = mode === "normal" ? Math.min(3, Math.max(0, Math.floor(Number(body.diff ?? 1)) || 0)) : 1;
     const since = new Date(Date.now() - 60_000).toISOString();
     const { count } = await admin.from("runs").select("id", { count: "exact", head: true }).eq("user_id", uid).gte("started_at", since);
     if ((count ?? 0) >= MAX_RUNS_PER_MIN) return json({ error: "rate" }, 429);
     const season = Math.floor((Date.now() - WB_EPOCH) / WEEK);
-    const { data, error } = await admin.from("runs").insert({ user_id: uid, mode, server, season }).select("id, started_at").single();
+    const { data, error } = await admin.from("runs").insert({ user_id: uid, mode, server, season, diff }).select("id, started_at").single();
     if (error) return json({ error: "db" }, 500);
     return json({ id: data.id, t: data.started_at });
   }
@@ -101,13 +103,14 @@ Deno.serve(async (req) => {
       if (error) return json({ error: "db" }, 500);
       return json({ ok: true, verdict, best: row.best, total: row.total, tries: row.tries, season: run.season });
     }
-    const { data: cur } = await admin.from("scores").select("best,stage").eq("user_id", uid).eq("server", run.server).maybeSingle();
+    const diff = Number(run.diff ?? 1);
+    const { data: cur } = await admin.from("scores").select("best,stage").eq("user_id", uid).eq("server", run.server).eq("diff", diff).maybeSingle();
     const better = !cur || score > Number(cur.best);
     if (better) {
-      const { error } = await admin.from("scores").upsert({ user_id: uid, server: run.server, best: score, stage, updated_at: now });
+      const { error } = await admin.from("scores").upsert({ user_id: uid, server: run.server, diff, best: Math.min(score, 999_999_999), stage, updated_at: now });
       if (error) return json({ error: "db" }, 500);
     }
-    return json({ ok: true, verdict, best: better ? score : Number(cur!.best), server: run.server });
+    return json({ ok: true, verdict, best: better ? score : Number(cur!.best), server: run.server, diff });
   }
 
   return json({ error: "action" }, 400);

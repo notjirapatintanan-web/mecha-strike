@@ -389,3 +389,45 @@ html,body{font-family:"Kanit","Segoe UI","Noto Sans Thai",Tahoma,sans-serif}
 #over .row.x2 b{color:#ffd75a}
 #over .row.x2.on{color:#fff;background:linear-gradient(90deg,rgba(255,180,40,.08),rgba(255,180,40,.28),rgba(255,180,40,.08));border:1px solid rgba(255,215,90,.55);border-radius:10px;padding:6px 10px;box-shadow:0 0 18px rgba(255,190,40,.35);animation:x2pulse 1.2s ease-in-out infinite}
 @keyframes x2pulse{50%{box-shadow:0 0 30px rgba(255,190,40,.65)}}
+
+/* v8: mech levels, daily login, difficulty, share */
+.lvrow{display:flex;align-items:center;gap:6px;width:100%;margin:3px 0 1px;font-size:11px}
+.lvrow b{font-family:Orbitron,sans-serif;font-size:11px;color:#cfe0ff;min-width:38px;text-align:left}
+.lvrow i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.lvrow u{display:block;height:100%;background:linear-gradient(90deg,#4a8aff,#9fd0ff);border-radius:3px}
+.card .btn.lvbtn{margin-top:5px;font-size:11px;padding:6px 4px;background:linear-gradient(180deg,#3a5cc8,#24388a);display:flex;gap:6px;align-items:center;justify-content:center}
+.card .btn.lvbtn .pr{display:inline-flex;align-items:center;gap:2px;color:#ffd75a}
+.card .btn.lvbtn:disabled{opacity:.55}
+#giftBtn{position:absolute;top:62px;left:14px;pointer-events:auto;font-size:18px}
+#giftBtn.ready{animation:giftBounce 1.4s ease-in-out infinite;box-shadow:0 0 18px rgba(255,200,60,.7);border-color:rgba(255,215,90,.8)}
+#giftBtn.ready::after{content:'';position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#ff3a5a;box-shadow:0 0 6px #ff3a5a}
+@keyframes giftBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) rotate(-6deg)}}
+.dsel{display:flex;gap:6px;justify-content:center;margin:0 0 4px;pointer-events:auto}
+.dpill{font-family:Orbitron,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.5px;color:#9fb3e0;background:rgba(8,12,28,.6);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:6px 10px;cursor:pointer}
+.dpill.on{color:#0a0d18;background:var(--dc);border-color:var(--dc);box-shadow:0 0 14px var(--dc)}
+.dtip{font-size:11px;color:#cfe0ff;text-shadow:0 1px 3px #000,0 0 6px #000;text-align:center;margin-bottom:8px;min-height:15px}
+.dtip b{color:#ffd75a}
+.dtabs{display:flex;gap:4px;width:100%;justify-content:center;margin-top:6px}
+.dtab{font-family:Orbitron,sans-serif;font-size:10px;font-weight:700;color:#9fb3e0;background:rgba(8,12,28,.55);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:5px 9px;cursor:pointer}
+.dtab.on{color:#0a0d18;background:var(--dc);border-color:var(--dc)}
+.modal{position:absolute;inset:0;z-index:58;display:none;align-items:center;justify-content:center;background:rgba(2,4,12,.72);backdrop-filter:blur(4px);pointer-events:auto}
+.modal.show{display:flex}
+.mbox{width:min(92%,380px);max-height:92%;overflow-y:auto;background:linear-gradient(160deg,rgba(30,44,90,.97),rgba(14,18,40,.97));border:1px solid rgba(255,215,90,.45);border-radius:20px;padding:16px 14px;text-align:center;box-shadow:0 20px 50px -10px rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;gap:8px}
+.mbox h3{margin:0;font-size:19px;color:#ffd75a}
+.mbox p{margin:0;font-size:12px;color:#9fb3e0}
+.mbox .btn{width:100%}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin:4px 0}
+.day{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px}
+.day small{color:#9fb3e0;font-size:10px}
+.day .ci{width:22px;height:22px}
+.day b{color:#ffd75a;font-size:12.5px}
+.day em{font-style:normal;color:#ff9ae0;font-size:9.5px}
+.day.big{grid-column:span 2;background:linear-gradient(160deg,rgba(255,120,220,.18),rgba(255,200,60,.14))}
+.day.done{opacity:.5}
+.day.done i{position:absolute;top:2px;right:5px;font-style:normal;color:#5aff8a;font-weight:900}
+.day.today{border-color:#ffd75a;box-shadow:0 0 16px rgba(255,200,60,.6);animation:x2pulse 1.2s ease-in-out infinite}
+.shareImg{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.15)}
+.mbox .btnrow{width:100%;display:flex;gap:8px}
+.mbox .btnrow .btn{flex:1;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.grid3.g5{max-width:calc(100vw - 16px)}
+@media (max-width:360px){.grid3.g5 .tile span{font-size:8.6px}.grid3.g5 .tile i{font-size:18px}.dpill{font-size:9.5px;padding:5px 7px}.dsel{gap:4px}}

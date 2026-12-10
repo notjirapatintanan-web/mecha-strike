@@ -11,10 +11,10 @@ function showScreen(id){
 function gameOver(){
  if(wbMode){wbFinish();return;}
  state='over';
- const bonus=Math.floor(score/150),clrX=(typeof CLEAR_X2!=='undefined'&&stage>CLEAR_X2)?2:1,earned=Math.round((runCoins+bonus)*(1+(P&&P.m&&P.m.team?P.m.team.coin:0)))*clrX;
+ const bonus=Math.floor(score/150),clrX=(typeof CLEAR_X2!=='undefined'&&stage>CLEAR_X2)?2:1,dfc=(typeof DIFFS!=='undefined'&&DIFFS[runDiff])?DIFFS[runDiff].coin:1,earned=Math.round((runCoins+bonus)*(1+(P&&P.m&&P.m.team?P.m.team.coin:0))*dfc)*clrX;
  save.coins+=earned;save.maxStage=Math.max(save.maxStage||1,stage);const nb=score>save.best;if(nb)save.best=score;persist();
  $('oScore').textContent=score.toLocaleString();$('oBest').style.display=nb?'block':'none';
- $('oStage').textContent=stage;$('oKills').textContent=kills;$('oCoins').textContent='+'+runCoins;$('oBonus').textContent='+'+bonus;{const x=$('oX2');if(x){const left=(typeof CLEAR_X2!=='undefined'?CLEAR_X2:10)+1-stage;x.className='row x2'+(clrX>1?' on':'');x.innerHTML=clrX>1?'🎉 ผ่าน '+CLEAR_X2+' ด่าน เหรียญ <b>×2</b> <b>+'+(earned/2).toLocaleString()+'</b>':'ผ่านอีก <b>'+left+'</b> ด่าน รับเหรียญ ×2 ตอนจบ';}}$('oTotal').textContent=save.coins.toLocaleString();
+ $('oStage').textContent=stage;$('oKills').textContent=kills;$('oCoins').textContent='+'+runCoins;$('oBonus').textContent='+'+bonus;{const o=$('oDiff');if(o){const df=DIFFS[runDiff]||DIFFS[1];o.style.display=dfc===1?'none':'';o.innerHTML=`ระดับ <b style="color:${df.col}">${df.n}</b> เหรียญ <b>×${df.coin}</b>`;}}{const x=$('oX2');if(x){const left=(typeof CLEAR_X2!=='undefined'?CLEAR_X2:10)+1-stage;x.className='row x2'+(clrX>1?' on':'');x.innerHTML=clrX>1?'🎉 ผ่าน '+CLEAR_X2+' ด่าน เหรียญ <b>×2</b> <b>+'+(earned/2).toLocaleString()+'</b>':'ผ่านอีก <b>'+left+'</b> ด่าน รับเหรียญ ×2 ตอนจบ';}}$('oTotal').textContent=save.coins.toLocaleString();
  const rk=submitScore();
  $('oSrv').textContent=srvName(prof().cur);$('oRank').textContent=rk?'#'+rk:'-';
  $('hud').classList.remove('show');showScreen('over');
@@ -162,11 +162,11 @@ function buildStats(){
  h+=`</div><div class="card src"><b>🤖 จากหุ่นที่มี</b> (${T.n}/${MECHS.length}): โจมตี +${pc1(T.ro.dmg)} · เกราะ +${T.ro.hp} · ความเร็ว +${pc1(T.ro.spd)}<br>
   <b>🔧 จากชิ้นส่วน</b> (${T.np}/${PARTS.length}): ยิงเร็ว +${pc1(T.pa.rate)} · ความเร็ว +${pc1(T.pa.spd)} · ชาร์จ +${pc1(T.pa.sp)}<br>
   <b>🛰 จากฐานทัพ</b>: โจมตี +${pc1(B.dmg)} · เกราะ +${B.hp} · เหรียญ +${pc1(B.coin)} · ดรอป +${pc1(B.drop)}${B.shield?` · โล่เริ่มเกม ${B.shield.toFixed(1)}s`:''}<br>
-  <span style="color:#7affb0">ซื้อหุ่นใหม่ ซื้อชิ้นส่วน หรืออัปเกรดฐานทัพ → ทุกหุ่นแข็งแกร่งขึ้นทันที</span></div>`;
+  ${T.lvs?`<b>⬆ จากเลเวลหุ่น</b> (รวม +${T.lvs.sum} เลเวล): โจมตีทุกตัว +${pc1(T.lvs.dmg)}<br>`:''}<span style="color:#7affb0">ซื้อหุ่นใหม่ อัปเลเวลหุ่น ซื้อชิ้นส่วน หรืออัปเกรดฐานทัพ → ทุกหุ่นแข็งแกร่งขึ้นทันที</span></div>`;
  h+=`<button class="btn small" id="stBase" style="width:100%;margin:0 0 8px">🛰 ไปอัปเกรดฐานทัพ</button>`;
  h+=`<div class="card" style="padding:4px 0"><div style="font-size:11px;color:#8fd8ff;letter-spacing:1px;padding:6px 10px">สเตตัสจริงของหุ่นทุกตัวที่มี (รวมโบนัสแล้ว)</div>`;
  for(const id of save.owned){const m=getMech(id),b=buildMech(id);
-  h+=`<div class="mrow"><span class="sw" style="background:${m.colors.main}"></span><b>${m.name}${save.sel===id?' ✔':''}</b><em>❤${b.hp} · ⚔${Math.round(b.dmgMul*100)}% · 🔥${Math.round(100/b.rateMul)}% · 🚀${Math.round(b.speed)}</em></div>`;}
+  h+=`<div class="mrow"><span class="sw" style="background:${m.colors.main}"></span><b>${m.name}${save.sel===id?' ✔':''} <small style="color:#ffd75a">Lv${typeof mechLv==='function'?mechLv(id):1}</small></b><em>❤${b.hp} · ⚔${Math.round(b.dmgMul*100)}% · 🔥${Math.round(100/b.rateMul)}% · 🚀${Math.round(b.speed)}</em></div>`;}
  V.innerHTML=h+'</div>';
  $('stBase').onclick=()=>{sfx('click');openBase();};
 }

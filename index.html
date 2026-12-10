@@ -29,12 +29,15 @@
    <div id="menu" class="screen show">
     <div class="coinbar"><svg class="ci"><use href="#ico-coin"/></svg><div><small>เหรียญ</small><b class="coinTxt">0</b></div></div>
     <button id="setBtn" class="btn ghost small" aria-label="ตั้งค่า">⚙</button>
+    <button id="giftBtn" class="btn ghost small" aria-label="รางวัลรายวัน">🎁</button>
     <div class="logo">MECHA<br>STRIKE</div>
     <div class="sub">GALAXY FORCE</div>
     <div class="tag" id="menuMech">AX-01</div>
     <div class="cpChip">⚡ TEAM POWER <b id="menuCP">0</b></div>
     <button class="badge" id="badge"><i id="netDot"></i><span id="badgeTxt">กำลังเชื่อมต่อ...</span></button>
     <div class="spacer"></div>
+    <div id="diffSel" class="dsel"></div>
+    <div id="diffTip" class="dtip"></div>
     <button class="btn gold" id="playBtn">▶ START</button>
     <div class="grid3 g5">
      <button class="btn tile" id="hangarBtn"><i>🛠</i><span>ร้านค้า</span></button>
@@ -214,12 +217,14 @@
     <div class="row">เหรียญที่เก็บได้ <b id="oCoins">0</b></div>
     <div class="row">โบนัสคะแนน <b id="oBonus">0</b></div>
     <div id="oX2" class="row x2"></div>
+    <div id="oDiff" class="row x2"></div>
     <div class="row" style="color:#8fd8ff">อันดับใน <span id="oSrv" style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">S1</span> <b id="oRank" style="color:#8fd8ff">-</b></div>
     <div id="oNet" class="omis" style="color:#8fd8ff"></div>
     <div class="row" style="color:#ffd75a">เหรียญทั้งหมด <b id="oTotal" style="color:#ffd75a">0</b></div>
     <div id="oMis" class="omis"></div>
     <div style="height:8px"></div>
     <button class="btn gold" id="restartBtn">↻ RESTART</button>
+    <button class="btn" id="shareBtn" style="width:250px">📤 แชร์ผลการเล่น</button>
     <div class="btnrow"><button class="btn half" id="overHangarBtn" style="width:150px">🛠 ซื้อ/เปลี่ยนหุ่น</button><button class="btn half" id="overRankBtn" style="width:150px">🏆 ดูอันดับ</button></div>
     <button class="btn ghost" id="menuBtn">เมนูหลัก</button>
    </div>
@@ -256,6 +261,7 @@
 <script src="js/feel.js"></script>
 <script src="js/missions.js"></script>
 <script src="js/rewards.js"></script>
+<script src="js/progress.js"></script>
 <script src="js/anticheat.js"></script>
 <script src="js/social.js"></script>
 <script src="js/coop.js"></script>

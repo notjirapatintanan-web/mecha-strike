@@ -11,7 +11,7 @@ if(!save.profile)save.profile={callsign:'',servers:['s1'],cur:'s1',best:{},stage
 if(!Array.isArray(save.localBoard))save.localBoard=[];
 const prof=()=>save.profile;
 let wbMode=false,wbRaw=0,wbT=0;
-let lastRunT=0,rankFrom='menu',rankTab=null;
+let lastRunT=0,rankFrom='menu',rankTab=null,rankDiff=1;
 const srvName=id=>{const o=OFFICIAL.find(s=>s.id===id);return o?o.name:'ห้องเพื่อน '+id;};
 const cleanName=v=>String(v||'').replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,14);
 const num=v=>{v=Number(v);return isFinite(v)&&v>0?Math.min(Math.floor(v),999999999):0;};
@@ -99,7 +99,7 @@ async function sbAfterLogin(u){
    if(Array.isArray(d.servers))p.servers=[...new Set([...p.servers,...d.servers.map(String)])].slice(0,20);
    if(d.cur)p.cur=String(d.cur);}
   p.callsign=pf.data?cleanName(pf.data.callsign):'';
-  for(const r of (sc.data||[])){const k=String(r.server);if(!p.servers.includes(k))p.servers.push(k);const v=num(r.best);if(v>(p.best[k]||0)){p.best[k]=v;p.stage[k]=num(r.stage);}}
+  for(const r of (sc.data||[])){const sv0=String(r.server),k=boardKey(sv0,r.diff===undefined?1:+r.diff);if(!p.servers.includes(sv0))p.servers.push(sv0);const v=num(r.best);if(v>(p.best[k]||0)){p.best[k]=v;p.stage[k]=num(r.stage);}}
   NET.mode='online';NET.err='';
   persist();if(p.callsign)saveProfile();
   updateBadge();sbRefresh();
@@ -108,12 +108,12 @@ async function sbAfterLogin(u){
 }
 async function sbRefresh(){
  if(!NET.sb)return;
- const {data,error}=await NET.sb.from('scores').select('user_id,server,best,stage,profiles(callsign,mech)').order('best',{ascending:false}).limit(2000);
+ const {data,error}=await NET.sb.from('scores').select('user_id,server,diff,best,stage,profiles(callsign,mech)').order('best',{ascending:false}).limit(2000);
  if(error){console.warn(error);NET.err='โหลดอันดับไม่ได้';return;}
  const map={};
  for(const r of data||[]){const id=String(r.user_id);const pr=r.profiles||{};
   const u=map[id]||(map[id]={uid:id,callsign:cleanName(pr.callsign)||'PILOT',servers:[],best:{},stage:{},mech:String(pr.mech||'')});
-  const k=String(r.server);u.servers.push(k);u.best[k]=num(r.best);u.stage[k]=num(r.stage);}
+  const sv0=String(r.server),k=boardKey(sv0,r.diff===undefined?1:+r.diff);if(!u.servers.includes(sv0))u.servers.push(sv0);u.best[k]=num(r.best);u.stage[k]=num(r.stage);}
  NET.players=Object.values(map);
  if(state==='rank')renderRank();if(state==='servers')renderServers();
 }
@@ -172,7 +172,7 @@ async function netInit(){
   persist();if(prof().callsign)saveProfile();
   updateBadge();
   if(state==='login')openLogin(false);
-  if(state==='over'){const rk=rankOf(prof().cur);$('oRank').textContent=rk?'#'+rk:'-';}
+  if(state==='over'){const rk=rankOf(boardKey(prof().cur,runDiff));$('oRank').textContent=rk?'#'+rk:'-';}
  }catch(e){console.warn(e);clearTimeout(timer);goOffline('เชื่อมต่อไม่ได้');}
 }
 function updateBadge(){
@@ -214,35 +214,38 @@ async function doLogin(){
  prof().callsign=n;saveProfile();sfx('buy');
  state='menu';showScreen('menu');
 }
-function boardRows(srv){
- const p=prof();let rows=[];
- const val=(best)=>srv==='*'?Math.max(0,...Object.values(best||{}).map(num)):num((best||{})[srv]);
+function boardRows(srv,dIn){
+ const p=prof();let rows=[];const d=dIn===undefined?keyDiff(srv):dIn,base=keySrv(srv);
+ const all=base==='*',key=all?'*':boardKey(base,d);
+ const val=(best)=>all?Math.max(0,...Object.entries(best||{}).filter(([k])=>keyDiff(k)===d).map(([,v])=>num(v))):num((best||{})[key]);
+ const stg=(st)=>all?0:num((st||{})[key]);srv=key;
  if(NET.mode==='online'||NET.backend==='sb'){
-  for(const q of NET.players){if(q.uid===NET.uid&&NET.mode==='online')continue;if(srv!=='*'&&!q.servers.includes(srv))continue;const v=val(q.best);if(v>0)rows.push({name:q.callsign,score:v,mech:q.mech,stage:srv==='*'?0:num(q.stage[srv]),me:false});}
-  const mv=NET.mode==='online'?val(p.best):0;if(mv>0)rows.push({name:p.callsign||'PILOT',score:mv,mech:p.mech,stage:srv==='*'?0:num(p.stage[srv]),me:true});
+  for(const q of NET.players){if(q.uid===NET.uid&&NET.mode==='online')continue;if(!all&&!q.servers.includes(base))continue;const v=val(q.best);if(v>0)rows.push({name:q.callsign,score:v,mech:q.mech,stage:stg(q.stage),me:false});}
+  const mv=NET.mode==='online'?val(p.best):0;if(mv>0)rows.push({name:p.callsign||'PILOT',score:mv,mech:p.mech,stage:stg(p.stage),me:true});
  }else{
-  rows=save.localBoard.filter(r=>srv==='*'||r.srv===srv).map(r=>({name:cleanName(r.name)||'PILOT',score:num(r.score),mech:r.mech,stage:num(r.stage),me:r.t===lastRunT}));
+  rows=save.localBoard.filter(r=>(all?keyDiff(r.srv)===d:r.srv===key)).map(r=>({name:cleanName(r.name)||'PILOT',score:num(r.score),mech:r.mech,stage:num(r.stage),me:r.t===lastRunT}));
  }
  rows.sort((a,b)=>b.score-a.score);return rows;
 }
 function rankOf(srv){const i=boardRows(srv).findIndex(r=>r.me);return i>=0?i+1:null;}
 function submitScore(){
- const p=prof(),srv=p.cur;lastRunT=Date.now();
+ const p=prof(),srv=boardKey(p.cur,runDiff);lastRunT=Date.now();
  if(score>(p.best[srv]||0)){p.best[srv]=score;p.stage[srv]=stage;}
  p.mech=save.sel;
  if(NET.mode!=='online'){save.localBoard.push({name:p.callsign||'PILOT',srv,score,mech:save.sel,stage,t:lastRunT});save.localBoard.sort((a,b)=>b.score-a.score);save.localBoard=save.localBoard.slice(0,80);}
  saveProfile();
  return rankOf(srv);
 }
-function openRank(){if(NET.backend==='sb')sbRefresh();rankFrom=(state==='over')?'over':'menu';rankTab=prof().cur;state='rank';showScreen('rank');renderRank();sfx('click');}
+function openRank(){if(NET.backend==='sb')sbRefresh();rankFrom=(state==='over')?'over':'menu';rankTab=prof().cur;rankDiff=rankFrom==='over'?runDiff:selDiff();state='rank';showScreen('rank');renderRank();sfx('click');}
 function renderRank(){
  const p=prof();$('rankNet').textContent=netLine();
  const T=$('rankTabs');T.textContent='';
  const tabs=[...p.servers.map(id=>({id,label:OFFICIAL.some(o=>o.id===id)?id.toUpperCase():'👥 '+id})),{id:'*',label:'🌍 รวมทุกเซิร์ฟ'}];
  for(const t of tabs){const b=el('button','tab'+(t.id===rankTab?' on':''),t.label);b.onclick=()=>{rankTab=t.id;renderRank();};T.appendChild(b);}
+ const D=el('div','dtabs');for(const df of DIFFS){const b=el('button','dtab'+(df.id===rankDiff?' on':''),df.n);b.style.setProperty('--dc',df.col);b.onclick=()=>{rankDiff=df.id;renderRank();sfx('click');};D.appendChild(b);}T.appendChild(D);
  const L=$('rankList');L.textContent='';
- L.appendChild(el('div','hint',rankTab==='*'?'คะแนนสูงสุดของนักบินแต่ละคนจากทุกเซิร์ฟเวอร์':srvName(rankTab)));
- const rows=boardRows(rankTab);
+ L.appendChild(el('div','hint',(rankTab==='*'?'คะแนนสูงสุดของนักบินแต่ละคนจากทุกเซิร์ฟเวอร์':srvName(rankTab))+' · ระดับ '+DIFFS[rankDiff].n));
+ const rows=boardRows(rankTab,rankDiff);
  if(!rows.length){L.appendChild(el('div','empty','ยังไม่มีคะแนนในเซิร์ฟเวอร์นี้ — ลงสนามเป็นคนแรกเลย!'));return;}
  const top=rows.slice(0,50),mi=rows.findIndex(r=>r.me);
  const row=(r,i)=>{const d=el('div','rk'+(r.me?' me':''));d.appendChild(el('div','n',i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1)));

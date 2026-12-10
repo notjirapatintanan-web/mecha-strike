@@ -13,7 +13,7 @@ async function runCall(body){
 function runStart(mode){
  RUN=null;if(!runOnline())return;
  const r={mode,id:null};
- r.p=runCall({action:'start',mode,server:prof().cur}).then(d=>{r.id=d.id;return d.id;}).catch(e=>{console.warn('run start',e.message);r.err=e.message;return null;});
+ r.p=runCall({action:'start',mode,server:prof().cur,diff:mode==='normal'?runDiff:1}).then(d=>{r.id=d.id;return d.id;}).catch(e=>{console.warn('run start',e.message);r.err=e.message;return null;});
  RUN=r;
 }
 async function runSubmit(extra){
@@ -40,5 +40,5 @@ function runMsg(res){
   $('oNet').textContent=RUN?'⏳ กำลังส่งคะแนนให้เซิร์ฟเวอร์ตรวจ...':runMsg(null);
   if(!RUN)return;
   runSubmit().then(async res=>{$('oNet').textContent=runMsg(res);
-   if(res&&res.ok){try{await sbRefresh();}catch(e){}const rk=rankOf(prof().cur);if(state==='over')$('oRank').textContent=rk?'#'+rk:'-';}});};
+   if(res&&res.ok){try{await sbRefresh();}catch(e){}const rk=rankOf(boardKey(prof().cur,runDiff));if(state==='over')$('oRank').textContent=rk?'#'+rk:'-';}});};
 }
