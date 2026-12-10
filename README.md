@@ -70,7 +70,9 @@ python3 -m http.server 8000
 
 - **Authentication → URL Configuration:** Site URL และ Redirect URLs = ลิงก์เกม
 - **Authentication → Sign In / Providers → Email:** ปิด **Confirm email** ถ้าอยากให้สมัครแล้วเล่นได้ทันที
-- **แนะนำ:** เปิด **Leaked password protection** (กันรหัสผ่านที่เคยหลุด) ใน Authentication → Settings
+- **Leaked password protection** (กันรหัสผ่านที่เคยหลุด) ใช้ได้เฉพาะแพ็กเกจ Pro ขึ้นไป แพ็กเกจฟรีเปิดไม่ได้
+- แพ็กเกจฟรีตั้ง **Minimum password length** ให้ยาวขึ้นได้ (แนะนำ 8 ตัว) ใน Authentication → Sign In / Providers → Email
+- ฟังก์ชัน `rls_auto_enable()` (เปิด RLS ให้ตารางใหม่อัตโนมัติ) ปิดสิทธิ์เรียกผ่าน API แล้ว แต่ยังทำงานอัตโนมัติตามปกติ
 
 ### ตารางในฐานข้อมูล
 | ตาราง | เก็บอะไร | ใครแก้ได้ |
