@@ -145,7 +145,7 @@ function coopSnap(){
  for(const b of pbs)PB.push([R1(b.x),R1(b.y),R1(b.vx),R1(b.vy),R1(b.r),P_(b.col||'#fff'),P_(b.kind||'beam'),R1(b.len||0),R1(b.rot||0)]);
  const IT=items.map(it=>{const id=idOf(it);COOP.imap[id]=it;return[id,it.type,R1(it.x),R1(it.y),it.val||1];});
  const p1=P;
- const s={t:'s',n:++COOP.seq,sc:score,st:stage,k:kills,rc:runCoins,cb:combo,sT:R1(stageTime),w:R1(warp),fl:R1(flash),sh:R1(shake),bw:R1(bossWarn),gt:R1(gameT),
+ const s={t:'s',n:++COOP.seq,sc:score,st:stage,k:kills,rc:runCoins,cm:coinMul.t>0?[coinMul.m,R1(coinMul.t)]:0,cb:combo,sT:R1(stageTime),w:R1(warp),fl:R1(flash),sh:R1(shake),bw:R1(bossWarn),gt:R1(gameT),
   bn:banner?{text:banner.text,sub:banner.sub,t:R1(banner.t),dur:banner.dur}:null,cut:cutin?{t:R1(cutin.t),dur:cutin.dur}:null,
   p1:[R1(p1.x),R1(p1.y),R1(p1.tilt),p1.alive?1:0,R1(Math.max(0,p1.inv)),R1(p1.beam),R1(p1.od),R1(Math.max(0,p1.shield)),p1.hp,p1.maxHp,R1(p1.bar||0)],
   p2s:COOP.p2?[COOP.p2.power,R1(COOP.p2.sp),COOP.p2.sw?COOP.p2.sw.type:'',COOP.p2.sw?R1(COOP.p2.sw.t):0,COOP.p2.sw?COOP.p2.sw.max:0]:null,
@@ -156,7 +156,7 @@ function coopSnap(){
 /* ---------- guest side ---------- */
 function coopApplySnap(s){
  if(s.n<=COOP.seq)return;COOP.seq=s.n;const now=performance.now(),gap=COOP.prevSnap?Math.min(0.3,(now-COOP.prevSnap)/1000):COOP_SNAP;COOP.prevSnap=now;
- score=s.sc;stage=s.st;kills=s.k;runCoins=s.rc;combo=s.cb;stageTime=s.sT;warp=s.w;bossWarn=s.bw;
+ score=s.sc;stage=s.st;kills=s.k;runCoins=s.rc;coinMul=s.cm?{m:s.cm[0],t:s.cm[1]}:{m:1,t:0};combo=s.cb;stageTime=s.sT;warp=s.w;bossWarn=s.bw;
  if(s.fl>flash)flash=s.fl;if(s.sh>shake)shake=s.sh;
  banner=s.bn;
  if(s.cut){if(!cutin)cutin={t:s.cut.t,dur:s.cut.dur};}else if(cutin&&!s.cut)cutin=null;

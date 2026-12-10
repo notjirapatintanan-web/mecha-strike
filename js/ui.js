@@ -11,10 +11,10 @@ function showScreen(id){
 function gameOver(){
  if(wbMode){wbFinish();return;}
  state='over';
- const bonus=Math.floor(score/150),earned=Math.round((runCoins+bonus)*(1+(P&&P.m&&P.m.team?P.m.team.coin:0)));
+ const bonus=Math.floor(score/150),clrX=(typeof CLEAR_X2!=='undefined'&&stage>CLEAR_X2)?2:1,earned=Math.round((runCoins+bonus)*(1+(P&&P.m&&P.m.team?P.m.team.coin:0)))*clrX;
  save.coins+=earned;save.maxStage=Math.max(save.maxStage||1,stage);const nb=score>save.best;if(nb)save.best=score;persist();
  $('oScore').textContent=score.toLocaleString();$('oBest').style.display=nb?'block':'none';
- $('oStage').textContent=stage;$('oKills').textContent=kills;$('oCoins').textContent='+'+runCoins;$('oBonus').textContent='+'+bonus;$('oTotal').textContent=save.coins.toLocaleString();
+ $('oStage').textContent=stage;$('oKills').textContent=kills;$('oCoins').textContent='+'+runCoins;$('oBonus').textContent='+'+bonus;{const x=$('oX2');if(x){const left=(typeof CLEAR_X2!=='undefined'?CLEAR_X2:10)+1-stage;x.className='row x2'+(clrX>1?' on':'');x.innerHTML=clrX>1?'🎉 ผ่าน '+CLEAR_X2+' ด่าน เหรียญ <b>×2</b> <b>+'+(earned/2).toLocaleString()+'</b>':'ผ่านอีก <b>'+left+'</b> ด่าน รับเหรียญ ×2 ตอนจบ';}}$('oTotal').textContent=save.coins.toLocaleString();
  const rk=submitScore();
  $('oSrv').textContent=srvName(prof().cur);$('oRank').textContent=rk?'#'+rk:'-';
  $('hud').classList.remove('show');showScreen('over');
