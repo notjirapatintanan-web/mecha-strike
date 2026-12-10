@@ -9,14 +9,28 @@ function safeLook(l){
  if(!l||typeof l!=='object')return{m:'ax01',lo:{}};
  const m=MECHS.some(x=>x.id===l.m)?l.m:'ax01',lo={};
  if(l.lo&&typeof l.lo==='object')for(const sl of SLOTS){const q=partById(l.lo[sl.id]);if(q&&q.slot===sl.id)lo[sl.id]=q.id;}
- return{m,lo};
+ const o={m,lo};
+ const lv=l.lv|0;if(lv>=1&&lv<=30)o.lv=lv;
+ if(l.st&&typeof l.st==='object'){const n=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.min(b,Math.max(a,v)):null;},s=l.st;
+  const st={hp:n(s.hp,2,20),spd:n(s.spd,150,700),dmg:n(s.dmg,0.5,4),rate:n(s.rate,0.3,1.5),sp:n(s.sp,0.5,4),cd:n(s.cd,0.3,1.2),pow:n(s.pow,1,5),sh:n(s.sh,0,20)};
+  if(Object.values(st).every(v=>v!==null))o.st=st;}
+ return o;
+}
+/* the mech as its owner has it: level and final stats come from the owner's own device */
+function lookMech(L){
+ const m=buildMech(L.m,L.lo);if(L.lv)m.lv=L.lv;
+ const s=L.st;if(s){m.hp=Math.round(s.hp);m.speed=Math.round(s.spd);m.dmgMul=s.dmg;m.rateMul=s.rate;m.spMul=s.sp;m.cdMul=s.cd;
+  m.team=Object.assign({},m.team,{startPow:Math.round(s.pow),shield:s.sh});}
+ return m;
 }
 function thumb(look,size=104){
  const cvs=document.createElement('canvas');cvs.width=cvs.height=size;const c=cvs.getContext('2d'),L=safeLook(look);
- c.translate(size/2,size*0.54);const k=size/82;c.scale(k,k);try{drawMech(c,buildMech(L.m,L.lo),1.3,0.6);}catch(e){}
+ c.translate(size/2,size*0.54);const k=size/82;c.scale(k,k);try{drawMech(c,lookMech(L),1.3,0.6);}catch(e){}
  return cvs;
 }
-const myLook=()=>({m:save.sel,lo:Object.assign({},loadoutOf(save.sel))});
+const myLook=()=>{const b=buildMech(save.sel),r=v=>Math.round(v*1000)/1000;
+ return{m:save.sel,lo:Object.assign({},loadoutOf(save.sel)),lv:b.lv||1,
+  st:{hp:b.hp,spd:b.speed,dmg:r(b.dmgMul),rate:r(b.rateMul),sp:r(b.spMul),cd:r(b.cdMul),pow:b.team.startPow,sh:r(b.team.shield||0)}};};
 /* ---------- presence + invites (Supabase Realtime) ---------- */
 function lobbyJoin(){
  if(SOC.lobby||!runOnline())return;

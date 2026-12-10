@@ -79,9 +79,9 @@ function coopBegin(){
  COOP.on=true;COOP.over=false;COOP.rev=0;COOP.fx=[];COOP.press=[];COOP.picks=[];COOP.gmap={};COOP.imap={};COOP.sent=new WeakMap();COOP.ids=new WeakMap();COOP.lastSnap=0;COOP.lastIn=0;COOP.seq=0;
  startGame();coopRun=true;
  const pl=COOP.peer||{},L=safeLook(pl.look);
- if(COOP.host){P.x=W/2-60;const m2=buildMech(L.m,L.lo);COOP.p2=makePlayer(m2,W/2+60);COOP.p2.name=cleanName(pl.n)||'P2';COOP.ally=COOP.p2;
+ if(COOP.host){P.x=W/2-60;const m2=lookMech(L);COOP.p2=makePlayer(m2,W/2+60);COOP.p2.name=cleanName(pl.n)||'P2';COOP.ally=COOP.p2;
   for(const e of enemies)e.hp=e.maxHp=(e.maxHp||e.hp)*1.4;}
- else{P.x=W/2+60;enemies=[];eb=[];pb=[];items=[];COOP.ally={x:W/2-60,y:H-130,tilt:0,alive:true,inv:0,beam:0,shield:0,od:0,hp:1,maxHp:1,m:buildMech(L.m,L.lo),name:cleanName(pl.n)||'P1'};}
+ else{P.x=W/2+60;enemies=[];eb=[];pb=[];items=[];COOP.ally={x:W/2-60,y:H-130,tilt:0,alive:true,inv:0,beam:0,shield:0,od:0,hp:1,maxHp:1,m:lookMech(L),name:cleanName(pl.n)||'P1'};}
  banner={text:'CO-OP MISSION',sub:'🤝 '+(prof().callsign||'PILOT')+' + '+(cleanName(pl.n)||'PILOT'),t:3,dur:3};
 }
 function coopPeerLost(){
